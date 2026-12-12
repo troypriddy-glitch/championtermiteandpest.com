@@ -142,6 +142,8 @@ header{background:rgba(10,10,10,.97);backdrop-filter:blur(20px);position:sticky;
 .tel-dot{width:34px;height:34px;min-width:34px;background:var(--or);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulse 2.5s ease-in-out infinite;flex-shrink:0}
 .nav-btn{font-family:var(--fh);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 18px;background:var(--or);color:var(--wht);border-radius:3px;transition:background .2s;white-space:nowrap}
 .nav-btn:hover{background:var(--or2)}
+@media(max-width:680px){.nav-hide-sm{display:none}}
+.cta-box .btn-ghost{margin-top:12px}
 .hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
 .hbg span{width:26px;height:2px;background:var(--wht);border-radius:2px;display:block}
 .mnav{position:fixed;inset:0;background:var(--blk2);z-index:9999;transform:translateX(100%);transition:transform .4s var(--ease);padding:32px;display:flex;flex-direction:column}
@@ -248,6 +250,8 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
   <a href="/#service-area">Service Area</a>
   <a href="/#faq">FAQ</a>
   <a href="/#reviews">Reviews</a>
+  <a href="javascript:void(0)" onclick="toggleNav(); GorillaDesk('showBooking'); return false;">Book Online</a>
+  <a href="https://client.gorilladesk.com/championtermiteandpest" target="_blank" rel="noopener">Customer Portal</a>
   <a href="tel:4092092091" class="mnav-cta">📞 Call 409-209-2091</a>
 </div>
 <div class="abar"><div class="abar-in">
@@ -269,7 +273,8 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
     </nav>
     <div class="nav-r">
       <a href="tel:4092092091" class="nav-tel"><span class="tel-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.26 1.18 2 2 0 012.24 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l1.08-.88a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></span>409-209-2091</a>
-      <a href="https://champion.myserviceaccount.com/login" target="_blank" rel="noopener" class="nav-btn">Customer Portal</a>
+      <a href="javascript:void(0)" onclick="GorillaDesk('showBooking'); return false;" class="nav-btn">Book Online</a>
+      <a href="https://client.gorilladesk.com/championtermiteandpest" target="_blank" rel="noopener" class="nav-btn nav-hide-sm">Customer Portal</a>
       <button class="hbg" onclick="toggleNav()" id="hbg"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -296,6 +301,7 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
         <p class="svc-desc">Roof rats and Norway rats are a growing problem throughout Southeast Texas. Champion Termite & Pest Control provides complete rodent elimination and exclusion programs for homes and businesses throughout Southeast Texas, and the entire Golden Triangle area.</p>
         <div class="svc-ctas">
           <a href="tel:4092092091" class="btn-or">📞 Call 409-209-2091</a>
+          <a href="javascript:void(0)" onclick="GorillaDesk('showBooking'); return false;" class="btn-ghost">Book Online</a>
           <a href="/#services" class="btn-ghost">All Services →</a>
         </div>
       </div>
@@ -407,6 +413,7 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
         <h3>Get a Free Rodent Inspection</h3>
         <p>Call now for fast, professional service anywhere in Southeast Texas. Same-day appointments frequently available.</p>
         <a href="tel:4092092091" class="btn-wh">📞 Call 409-209-2091</a>
+        <a href="javascript:void(0)" onclick="GorillaDesk('showBooking'); return false;" class="btn-ghost">Book Online</a>
       </div>
     </main>
   </div>
@@ -430,6 +437,27 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
 <script>
 function toggleNav(){const n=document.getElementById('mnav'),h=document.getElementById('hbg'),o=n.classList.toggle('open');n.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''}
 function faq(el){const item=el.parentElement,isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false')});if(!isOpen){item.classList.add('open');el.setAttribute('aria-expanded','true')}}
+</script>
+<script type="text/javascript">
+ var _gorilla = _gorilla || {};
+ _gorilla.account_id = '2e5b7acad861814fa244190f9bc48141';
+ _gorilla.loaded = false;
+ _gorilla.chatbot = false;
+ var _gorillaInitPortal = function () {
+     _gorilla.loaded = true;
+     var a = document.createElement('script');
+     a.type = 'text/javascript';
+     a.async = !0;
+     a.defer = !0;
+     a.src = 'https://app.gorilladesk.com/js/portal/portal.js';
+     var b = document.getElementsByTagName('script')[0];
+     b.parentNode.insertBefore(a, b);
+ };
+ window.addEventListener
+     ? window.addEventListener('load', _gorillaInitPortal, !1)
+     : window.attachEvent
+     ? window.attachEvent('onload', _gorillaInitPortal)
+     : (window.onload = _gorillaInitPortal);
 </script>
 </body>
 </html>
