@@ -185,13 +185,38 @@ h1 small{display:block;font:600 clamp(16px,1.8vw,20px)/1.3 var(--fb);letter-spac
 .clue{display:flex;align-items:center;gap:16px;min-height:118px;padding:16px 18px;border-radius:18px;background:var(--tile);border:2px solid transparent;text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
 .clue:hover{border-color:var(--or);background:var(--tile-h)}
 .clue:active{transform:scale(.985)}
-.clue svg{flex:none;width:76px;height:60px;color:var(--ink)}
-.clue svg .o{stroke:var(--or)}
-.clue svg .of{fill:var(--or);stroke:none}
+.art{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:22px;background:rgba(232,97,10,.13)}
+.art .m svg{display:block;width:50px;height:50px;transition:transform .2s}
+.art .b{position:absolute;right:-7px;bottom:-7px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--sheet);box-shadow:0 2px 10px rgba(0,0,0,.16)}
+.art .b svg{display:block;width:22px;height:22px}
+.clue:hover .art .m svg{transform:rotate(-6deg) scale(1.07)}
 .clue b{display:block;font:700 22px/1.08 var(--fh)}
 .clue span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .unsure{margin:20px 0 0;font-size:16px;color:var(--mute)}
 .unsure a{color:var(--ink);font-weight:600}
+
+
+/* picture banners */
+.bn{margin:34px 0 0}
+.bh{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.bh h2{margin:0;font:800 clamp(30px,3.4vw,42px)/1 var(--fh)}
+.bh p{margin:0;color:var(--mute);font-size:16px;max-width:30em}
+.strip{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{display:block;text-decoration:none;border-radius:18px;padding:10px 10px 16px;background:var(--tile);border:2px solid transparent;transition:border-color .15s,background .15s,transform .15s}
+.card:hover{border-color:var(--or);background:var(--tile-h)}
+.card:active{transform:scale(.985)}
+.pic{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#222}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:repeating-linear-gradient(135deg,rgba(232,97,10,.10) 0 12px,rgba(232,97,10,.04) 12px 24px);border:1.5px dashed rgba(232,97,10,.45)}
+.ph i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}
+.card b{display:block;margin:12px 6px 0;font:700 21px/1.08 var(--fh)}
+.card>span:last-child{display:block;margin:4px 6px 0;font-size:14px;color:var(--mute)}
+.pickh{margin:40px 0 0;font:800 clamp(30px,3.4vw,42px)/1 var(--fh)}
+.pickh+.grid{margin-top:16px}
+.clue{min-height:96px;justify-content:space-between}
+.clue::after{content:"\203A";flex:none;font:700 30px/1 var(--fh);color:var(--or)}
+.sheet .ill:empty{display:none}
+.sheet .ill .pic{width:200px}
 
 /* promise band */
 .band{background:var(--or);color:#121212;padding:52px 0}
@@ -241,8 +266,10 @@ footer .big{font:800 34px/1 var(--fh);color:#fff;display:inline-block;margin-bot
 body.open .scrim{opacity:1;pointer-events:auto}
 body.open .sheet{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.2)}
 .sheet .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--tile);font-size:22px;line-height:1}
-.sheet .ill{width:110px;height:86px;color:var(--ink)}
-.sheet .ill .o{stroke:var(--or)}.sheet .ill .of{fill:var(--or);stroke:none}
+.sheet .ill .art{width:104px;height:104px;border-radius:28px}
+.sheet .ill .art .m svg{width:66px;height:66px}
+.sheet .ill .art .b{width:46px;height:46px;right:-8px;bottom:-8px}
+.sheet .ill .art .b svg{width:28px;height:28px}
 .kick{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--or-ink)}
 .sheet h2{margin-top:2px;font-size:44px}
 .sheet .what{margin:12px 0 0;font-size:18px}
@@ -266,6 +293,7 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .28s cub
 .toast[hidden]{display:none}
 
 @media (max-width:900px){
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .band ul,.revs{grid-template-columns:minmax(0,1fr)}
   .two{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -279,15 +307,26 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .28s cub
   .tel{padding:10px 12px}
   .hero{padding:28px 0 28px}
   .grid{gap:10px;margin-top:22px}
-  .clue{flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:14px 14px 16px;border-radius:16px}
-  .clue svg{width:58px;height:46px}
+  .clue{min-height:0;padding:14px 16px;border-radius:14px}
+  .art{width:62px;height:62px;border-radius:18px}
+  .art .m svg{width:40px;height:40px}
+  .art .b{width:30px;height:30px;right:-6px;bottom:-6px}
+  .art .b svg{width:18px;height:18px}
   .clue b{font-size:19px}
   .clue span{font-size:13px}
-  .grid li:last-child{grid-column:1/-1}
-  .grid li:last-child .clue{flex-direction:row;align-items:center}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:12px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+  .strip li{flex:0 0 72%;scroll-snap-align:start}
+  .bn{margin-top:26px}
+  .bh{display:block}
+  .bh p{font-size:14px;margin-top:6px}
+  .card b{font-size:19px}
+  .card>span:last-child{font-size:13px}
+  .pickh{margin-top:30px}
+  .grid{grid-template-columns:1fr}
   section.s{padding:48px 0}
   .sheet{top:auto;left:0;width:100%;max-height:92vh;border-radius:22px 22px 0 0;transform:translateY(104%);padding:22px 20px 28px}
-  .sheet .ill{width:86px;height:66px}
+  .sheet .ill .art{width:84px;height:84px;border-radius:24px}
+  .sheet .ill .art .m svg{width:54px;height:54px}
   .sheet h2{font-size:38px}
   .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
   .bar .btn{min-height:50px;font-size:19px}
@@ -311,17 +350,36 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .28s cub
 <section class="hero" aria-labelledby="q">
   <div class="in">
     <h1 id="q"><small>Pest &amp; termite control for Beaumont, Port Arthur and the Golden Triangle</small>What are you seeing?</h1>
-    <p class="lead">Tap the one that sounds like your place. We'll show you what it probably is and how to get it handled.</p>
+    <p class="lead">Tap the picture or the line that matches your place. We'll show you what it probably is and how to get it handled.</p>
+<div class="bn" aria-labelledby="bt1">
+      <div class="bh"><h2 id="bt1">Termites</h2><p>The three kinds we find in Southeast Texas, and the mud tube they leave behind.</p></div>
+      <ul class="strip">
+      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="subterranean"><i>Photo: eastern subterranean termites</i></span><b>Eastern subterranean termites</b><span>Live in the soil and come up through mud tubes</span></a></li>
+      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="formosan"><i>Photo: formosan termites</i></span><b>Formosan termites</b><span>Big colonies that swarm around lights on spring evenings</span></a></li>
+      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="drywood"><i>Photo: drywood termites</i></span><b>Drywood termites</b><span>Live inside dry wood and push out tiny pellets</span></a></li>
+      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="mudtube"><i>Photo: mud tube</i></span><b>A mud tube</b><span>Pencil-wide dirt tunnel up a slab, pier or wall</span></a></li>
+      </ul>
+    </div>
+    <div class="bn" aria-labelledby="bt2">
+      <div class="bh"><h2 id="bt2">Roaches, ants and spiders</h2><p>What usually turns up in kitchens, bathrooms and baseboards here.</p></div>
+      <ul class="strip">
+      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="american-roach"><i>Photo: american cockroaches</i></span><b>American cockroaches</b><span>Large and reddish-brown, often come in from outside</span></a></li>
+      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="german-roach"><i>Photo: german cockroaches</i></span><b>German cockroaches</b><span>Small and tan, they stay in kitchens and bathrooms</span></a></li>
+      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="ants"><i>Photo: ants</i></span><b>Ants</b><span>Trails on the counter or mounds along the slab</span></a></li>
+      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="spiders"><i>Photo: spiders</i></span><b>Spiders</b><span>Brown recluse and black widows hide in closets and garages</span></a></li>
+      </ul>
+    </div>
+    <h2 class="pickh" id="pickh">Or tap what's going on</h2>
     <ul class="grid" id="grid">
-      <li><a class="clue" href="/termite-control/" data-s="termite" data-k="Mud tubes usually mean"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 42H72M4 50H72"/><path class="o" stroke-width="5" d="M26 42c-4-7 4-11 0-18-3-6 3-9 1-14"/><path class="o" stroke-width="5" d="M46 42c3-6-3-10 1-16 3-5-2-8 0-13"/><path d="M10 50v6M30 50v6M50 50v6M66 50v6" stroke-width="1.6"/></svg><div><b>Mud tubes on the slab or a wall</b><span>Thin dirt lines climbing up</span></div></a></li>
-      <li><a class="clue" href="/termite-control/" data-s="termite" data-k="Piles of small wings usually mean"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="4" width="44" height="32" rx="2"/><path d="M38 4v32M16 20h44M8 42h60"/><ellipse class="of" cx="24" cy="47" rx="5" ry="2" transform="rotate(-18 24 47)"/><ellipse class="of" cx="32" cy="49" rx="5" ry="2" transform="rotate(14 32 49)"/><ellipse class="of" cx="46" cy="47" rx="5" ry="2" transform="rotate(-8 46 47)"/><ellipse class="of" cx="53" cy="50" rx="4.5" ry="1.8" transform="rotate(22 53 50)"/></svg><div><b>Little wings by a window or light</b><span>Often after a warm spring rain</span></div></a></li>
-      <li><a class="clue" href="/pest-control/" data-s="pest" data-k="That sounds like"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 32H72"/><rect x="10" y="32" width="56" height="22" rx="2"/><path d="M38 32v22M33 42h-2M45 42h-2"/><path d="M58 2v12"/><circle class="o" cx="58" cy="17" r="3"/><path class="o" d="M54 14l-4-3M54 20l-4 3M62 14l4-3M62 20l4 3"/><circle class="of" cx="12" cy="28" r="1.8"/><circle class="of" cx="20" cy="28.5" r="1.8"/><circle class="of" cx="28" cy="28" r="1.8"/><circle class="of" cx="36" cy="28.5" r="1.8"/></svg><div><b>Roaches, ants or spiders inside</b><span>Kitchen, bathrooms, baseboards</span></div></a></li>
-      <li><a class="clue" href="/rodent-control/" data-s="rodent" data-k="Noises and droppings usually mean"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30L38 6l32 24"/><path d="M14 24v32h48V24"/><path d="M20 36h36"/><path class="o" d="M30 20c2-2 2-5 0-7M35 22c4-4 4-10 0-14M43 20c-2-2-2-5 0-7"/><circle class="of" cx="28" cy="33" r="1.6"/><circle class="of" cx="33" cy="34" r="1.6"/><circle class="of" cx="38" cy="33" r="1.6"/></svg><div><b>Scratching or droppings up top</b><span>Attic, walls, pantry shelves</span></div></a></li>
-      <li><a class="clue" href="/mosquito-control/" data-s="mosquito" data-k="That sounds like"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 34L46 24" stroke-width="4"/><circle cx="49" cy="22.5" r="3.4"/><path d="M52 23l14 6"/><path class="o" d="M34 28c-6-14 2-22 10-20 2 7-3 14-10 20zM30 30c-12-6-20 0-18 7 7 1 13-2 18-7z"/><path d="M30 31l-6 14M36 29l-2 16M42 26l6 14"/></svg><div><b>Getting eaten alive outside</b><span>Can't sit in the yard at dusk</span></div></a></li>
-      <li><a class="clue" href="/bee-wasp-removal/" data-s="bee" data-k="That sounds like"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h72" stroke-width="5"/><path d="M38 10v4"/><path class="o" d="M38 14c-11 4-13 24-3 34h6c10-10 8-30-3-34z"/><path class="o" d="M29 24h18M28 32h20M30 40h16" stroke-width="1.8"/><circle class="of" cx="58" cy="30" r="2.2"/><path class="o" d="M56 27l-3-3M60 27l3-3" stroke-width="1.6"/></svg><div><b>A nest under the eaves or in a shed</b><span>Bees, wasps, hornets</span></div></a></li>
-      <li><a class="clue" href="/lawn-pest-treatments/" data-s="lawn" data-k="That sounds like"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 48h72"/><path class="o" d="M10 48c4-18 30-18 34 0"/><circle class="of" cx="20" cy="34" r="1.6"/><circle class="of" cx="27" cy="32" r="1.6"/><circle class="of" cx="34" cy="35" r="1.6"/><circle class="of" cx="48" cy="44" r="1.6"/><path d="M54 48l-2-10M58 48v-12M62 48l2-10M66 48l4-8"/></svg><div><b>Mounds or dead patches in the lawn</b><span>Fire ants, chinch bugs, fleas</span></div></a></li>
-      <li><a class="clue" href="/wdi-inspections/" data-s="wdi" data-k="You need"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 30L24 14l18 16"/><path d="M10 27v27h28V27"/><path d="M20 54V42h8v12"/><path d="M58 56V16"/><path d="M50 22v4M66 22v4"/><rect class="o" x="46" y="26" width="24" height="15" rx="1.5"/><path class="o" d="M51 33.5h14" stroke-width="2"/><path d="M2 56h72"/></svg><div><b>I'm buying or selling a house</b><span>WDI report for the closing</span></div></a></li>
-      <li><a class="clue" href="/commercial-pest-control/" data-s="commercial" data-k="You need"><svg viewBox="0 0 76 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 22v32h56V22"/><path class="o" d="M6 12h64v8"/><path class="o" d="M6 20q4 6 8 0q4 6 8 0q4 6 8 0q4 6 8 0q4 6 8 0q4 6 8 0q4 6 8 0q4 6 8 0"/><rect x="16" y="30" width="16" height="12"/><path d="M40 54V30h14v24"/><path d="M2 54h72"/></svg><div><b>It's for a business</b><span>Restaurants, offices, warehouses, rentals</span></div></a></li>
+      <li><a class="clue" href="/termite-control/" data-s="termite" data-k="Mud tubes usually mean"><div><b>Mud tubes on the slab or a wall</b><span>Thin dirt lines climbing up</span></div></a></li>
+      <li><a class="clue" href="/termite-control/" data-s="termite" data-k="Piles of small wings usually mean"><div><b>Little wings by a window or light</b><span>Often after a warm spring rain</span></div></a></li>
+      <li><a class="clue" href="/pest-control/" data-s="pest" data-k="That sounds like"><div><b>Roaches, ants or spiders inside</b><span>Kitchen, bathrooms, baseboards</span></div></a></li>
+      <li><a class="clue" href="/rodent-control/" data-s="rodent" data-k="Noises and droppings usually mean"><div><b>Scratching or droppings up top</b><span>Attic, walls, pantry shelves</span></div></a></li>
+      <li><a class="clue" href="/mosquito-control/" data-s="mosquito" data-k="That sounds like"><div><b>Getting eaten alive outside</b><span>Can't sit in the yard at dusk</span></div></a></li>
+      <li><a class="clue" href="/bee-wasp-removal/" data-s="bee" data-k="That sounds like"><div><b>A nest under the eaves or in a shed</b><span>Bees, wasps, hornets</span></div></a></li>
+      <li><a class="clue" href="/lawn-pest-treatments/" data-s="lawn" data-k="That sounds like"><div><b>Mounds or dead patches in the lawn</b><span>Fire ants, chinch bugs, fleas</span></div></a></li>
+      <li><a class="clue" href="/wdi-inspections/" data-s="wdi" data-k="You need"><div><b>I'm buying or selling a house</b><span>WDI report for the closing</span></div></a></li>
+      <li><a class="clue" href="/commercial-pest-control/" data-s="commercial" data-k="You need"><div><b>It's for a business</b><span>Restaurants, offices, warehouses, rentals</span></div></a></li>
     </ul>
     <p class="unsure">Not sure what it is? Call <a href="tel:4092092091">409-209-2091</a> and just describe it. A real person answers, Monday to Friday, 8 to 5.</p>
   </div>
@@ -462,7 +520,7 @@ let last=null,cur='';
 const bg=on=>document.querySelectorAll('header,main,footer,.bar').forEach(el=>{el.inert=on});
 function open(a){
   const s=a.dataset.s,x=S[s];cur=s;last=a;
-  $('r-ill').innerHTML=a.querySelector('svg').outerHTML;
+  const pic=a.querySelector('.pic');$('r-ill').innerHTML=pic?pic.outerHTML:'';
   $('r-k').textContent=a.dataset.k+'…';
   $('r-t').textContent=x.t;
   $('r-w').textContent=x.w;
@@ -477,7 +535,7 @@ function close(){
   document.body.classList.remove('open');sheet.setAttribute('aria-hidden','true');bg(false);
   if(last)last.focus();
 }
-document.querySelectorAll('.clue').forEach(a=>a.addEventListener('click',e=>{
+document.querySelectorAll('.clue,.card').forEach(a=>a.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
   e.preventDefault();open(a);
 }));
