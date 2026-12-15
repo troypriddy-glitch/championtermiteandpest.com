@@ -199,6 +199,7 @@ header{background:rgba(10,10,10,.96);backdrop-filter:blur(24px);-webkit-backdrop
 .phone-dot{width:36px;height:36px;background:var(--or);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:pulse 2.5s ease-in-out infinite;flex-shrink:0}
 .hdr-portal{font-family:var(--fh);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:10px 20px;background:var(--or);color:#fff;border-radius:var(--radius);transition:background .2s;white-space:nowrap}
 .hdr-portal:hover{background:var(--or2)}
+@media(max-width:420px){.hdr-right{gap:8px}.hdr-right .hdr-portal{font-size:.7rem;padding:10px;letter-spacing:.03em}}
 @media(max-width:1360px){.hdr-hide-sm{display:none}}
 .hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none;margin-left:8px}
 .hbg span{width:26px;height:2px;background:var(--wht);border-radius:2px;display:block;transition:all .3s}
@@ -396,7 +397,7 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
   <a href="#service-area">Service Area</a>
   <a href="#faq">FAQ</a>
   <a href="#reviews">Reviews</a>
-  <a href="javascript:void(0)" onclick="closeMnav(); GorillaDesk('showBooking'); return false;">Book Online</a>
+  <a href="javascript:void(0)" onclick="closeMnav(); GorillaDesk('showContact'); return false;">Request Service</a>
   <a href="https://client.gorilladesk.com/championtermiteandpest" target="_blank" rel="noopener">Customer Portal</a>
   <a href="tel:4092092091" class="mnav-cta">📞 Call 409-209-2091</a>
   <p class="mnav-phone">Mon–Fri 8am–5pm</p>
@@ -433,7 +434,7 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
         </span>
         409-209-2091
       </a>
-      <a href="javascript:void(0)" onclick="GorillaDesk('showBooking'); return false;" class="hdr-portal">Book Online</a>
+      <a href="javascript:void(0)" onclick="GorillaDesk('showContact'); return false;" class="hdr-portal">Request Service</a>
       <a href="https://client.gorilladesk.com/championtermiteandpest" target="_blank" rel="noopener" class="hdr-portal hdr-hide-sm">Customer Portal</a>
       <button class="hbg" onclick="openMnav()" aria-label="Open menu" id="hbg">
         <span></span><span></span><span></span>
@@ -460,7 +461,7 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.26 1.18 2 2 0 012.24 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l.96-.79a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
           Call 409-209-2091
         </a>
-        <a href="javascript:void(0)" onclick="GorillaDesk('showBooking'); return false;" class="btn-ghost">Book Online</a>
+        <a href="javascript:void(0)" onclick="GorillaDesk('showContact'); return false;" class="btn-ghost">Request Service</a>
         <a href="#services" class="btn-ghost">View Our Services →</a>
       </div>
       <div class="hero-trust fade-up d4">
@@ -811,7 +812,7 @@ footer{background:var(--blk);border-top:1px solid rgba(255,255,255,.06);padding:
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.26 1.18 2 2 0 012.24 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.08 6.08l.96-.79a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
         Call 409-209-2091
       </a>
-      <a href="javascript:void(0)" onclick="GorillaDesk('showBooking'); return false;" class="btn-ghost" style="font-size:.95rem;padding:16px 36px">Book Online</a>
+      <a href="javascript:void(0)" onclick="GorillaDesk('showContact'); return false;" class="btn-ghost" style="font-size:.95rem;padding:16px 36px">Request Service</a>
       <a href="https://client.gorilladesk.com/championtermiteandpest" target="_blank" rel="noopener" class="btn-ghost" style="font-size:.95rem;padding:16px 36px">Customer Portal →</a>
     </div>
   </div>
