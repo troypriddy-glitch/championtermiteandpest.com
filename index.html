@@ -129,6 +129,7 @@
     }
   ]
 }</script>
+<!-- Stand-in pictures: Fluent Emoji, Copyright (c) Microsoft Corporation, MIT License; full notice in /licenses/fluentui-emoji.txt -->
 <meta name="theme-color" content="#E8610A"/>
 <link rel="icon" href="/favicon.ico" sizes="48x48"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
@@ -197,26 +198,50 @@ h1 small{display:block;font:600 clamp(16px,1.8vw,20px)/1.3 var(--fb);letter-spac
 
 
 /* picture banners */
-.bn{margin:34px 0 0}
-.bh{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.bh h2{margin:0;font:800 clamp(30px,3.4vw,42px)/1 var(--fh)}
-.bh p{margin:0;color:var(--mute);font-size:16px;max-width:30em}
-.strip{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card{display:block;text-decoration:none;border-radius:18px;padding:10px 10px 16px;background:var(--tile);border:2px solid transparent;transition:border-color .15s,background .15s,transform .15s}
+.bn{margin:40px 0 0}
+.bh{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.bh h2{margin:0;font:800 clamp(28px,3.4vw,42px)/1 var(--fh)}
+.bh p{margin:0;color:var(--mute);font-size:16px}
+.strip{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:14px}
+.card{position:relative;display:block;width:100%;height:100%;text-align:left;white-space:normal;font:inherit;color:inherit;border-radius:18px;padding:10px 10px 16px;background:var(--tile);border:2px solid transparent;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M17 17L29 29' stroke='%23121212' stroke-width='4'/%3E%3Cpath d='M17 17L29 29' stroke='%23E8610A' stroke-width='2'/%3E%3Crect x='2' y='2' width='16' height='16' rx='4' fill='%23E8610A' stroke='%23121212' stroke-width='1.6'/%3E%3Cpath d='M7 3v14M12 3v14M3 7h14M3 12h14' stroke='%23121212' stroke-width='1' opacity='.55'/%3E%3C/g%3E%3C/svg%3E") 9 9, pointer;transition:border-color .15s,background .15s,transform .15s;overflow:hidden}
 .card:hover{border-color:var(--or);background:var(--tile-h)}
-.card:active{transform:scale(.985)}
-.pic{display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#222}
+.card:active{transform:scale(.98)}
+.card:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.pic{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#222}
 .pic img{display:block;width:100%;height:100%;object-fit:cover}
-.ph{display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:repeating-linear-gradient(135deg,rgba(232,97,10,.10) 0 12px,rgba(232,97,10,.04) 12px 24px);border:1.5px dashed rgba(232,97,10,.45)}
-.ph i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}
+.ph{background:radial-gradient(circle at 50% 45%,rgba(232,97,10,.22),rgba(232,97,10,.07) 70%)}
+.ph .ic{width:76px;height:76px;transition:transform .2s}
+.card:hover .ph .ic{transform:rotate(-5deg) scale(1.05)}
+.no{position:absolute;inset:0;display:block;opacity:0;background:rgba(255,255,255,.18);transition:opacity .15s}
+.no svg{position:absolute;inset:0;width:100%;height:100%}
+.no path{fill:none;stroke:#D62828;stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset .3s ease-out}
+.card.on{border-color:#D62828;background:var(--tile-h)}
+.card.on .no{opacity:1}
+.card.on .no path{stroke-dashoffset:0}
 .card b{display:block;margin:12px 6px 0;font:700 21px/1.08 var(--fh)}
-.card>span:last-child{display:block;margin:4px 6px 0;font-size:14px;color:var(--mute)}
-.pickh{margin:40px 0 0;font:800 clamp(30px,3.4vw,42px)/1 var(--fh)}
-.pickh+.grid{margin-top:16px}
-.clue{min-height:96px;justify-content:space-between}
-.clue::after{content:"\203A";flex:none;font:700 30px/1 var(--fh);color:var(--or)}
-.sheet .ill:empty{display:none}
-.sheet .ill .pic{width:200px}
+.card .sub{display:block;margin:4px 6px 0;font-size:14px;color:var(--mute)}
+.card.on b::after{content:" \2713";color:#D62828}
+.splat{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;box-shadow:0 -18px 0 -2px #E8610A,13px -13px 0 -3px #E8610A,18px 0 0 -2px #E8610A,13px 13px 0 -3px #E8610A,0 18px 0 -2px #E8610A,-13px 13px 0 -3px #E8610A,-18px 0 0 -2px #E8610A,-13px -13px 0 -3px #E8610A;animation:splat .5s ease-out forwards}
+@keyframes splat{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.no path,.ph .ic{transition:none}}
+.unsure{margin:32px 0 0}
+/* selection tray */
+.tray{position:fixed;z-index:35;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:min(720px,calc(100% - 24px));padding:10px 10px 10px 22px;border-radius:999px;background:#121212;color:#f3f1ed;box-shadow:0 14px 40px rgba(0,0,0,.28)}
+.tray[hidden]{display:none}
+.tc{flex:1;min-width:0;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc b{display:inline-block;min-width:28px;height:28px;margin-right:4px;padding:0 6px;border-radius:14px;background:#D62828;color:#fff;font:700 17px/28px var(--fb);text-align:center}
+.tray .btn{flex:none;min-height:50px;font-size:20px}
+body.picks{padding-bottom:90px}
+/* list in the sheet */
+.picks{list-style:none;margin:14px 0 0;padding:0}
+.picks li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.picks li span::before{content:"\2715";color:#D62828;margin-right:10px;font-weight:800}
+.picks button{border:0;background:none;color:var(--mute);text-decoration:underline;font:inherit;font-weight:400;font-size:14px;padding:6px 0}
+.svc{margin:10px 0 0;padding:14px 16px;border-radius:14px;background:var(--tile)}
+.svc b{font:700 20px/1.1 var(--fh)}
+.svc p{margin:6px 0 0;color:var(--mute)}
+.svc .pk{color:var(--ink);font-weight:600}
+.svc a{display:inline-block;margin-top:8px;font-weight:600;color:var(--or-ink);font-size:15px}
 
 /* promise band */
 .band{background:var(--or);color:#121212;padding:52px 0}
@@ -293,7 +318,7 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .28s cub
 .toast[hidden]{display:none}
 
 @media (max-width:900px){
-  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .band ul,.revs{grid-template-columns:minmax(0,1fr)}
   .two{grid-template-columns:minmax(0,1fr);gap:20px}
@@ -314,14 +339,18 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .28s cub
   .art .b svg{width:18px;height:18px}
   .clue b{font-size:19px}
   .clue span{font-size:13px}
-  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:12px -18px 0;padding:0 18px 4px;scrollbar-width:none}
-  .strip li{flex:0 0 72%;scroll-snap-align:start}
-  .bn{margin-top:26px}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .bn{margin-top:30px}
   .bh{display:block}
   .bh p{font-size:14px;margin-top:6px}
-  .card b{font-size:19px}
-  .card>span:last-child{font-size:13px}
-  .pickh{margin-top:30px}
+  .card{padding:8px 8px 12px;border-radius:16px}
+  .card b{font-size:18px;margin:10px 4px 0}
+  .card .sub{font-size:13px;margin:3px 4px 0}
+  .ph .ic{width:58px;height:58px}
+  .tray{left:0;right:0;bottom:0;transform:none;width:auto;border-radius:18px 18px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 16px;gap:10px}
+  .tc{font-size:14px}
+  .tray .btn{min-height:48px;font-size:18px;padding:0 16px}
+  body.picks .bar{display:none}
   .grid{grid-template-columns:1fr}
   section.s{padding:48px 0}
   .sheet{top:auto;left:0;width:100%;max-height:92vh;border-radius:22px 22px 0 0;transform:translateY(104%);padding:22px 20px 28px}
@@ -350,37 +379,236 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .28s cub
 <section class="hero" aria-labelledby="q">
   <div class="in">
     <h1 id="q"><small>Pest &amp; termite control for Beaumont, Port Arthur and the Golden Triangle</small>What are you seeing?</h1>
-    <p class="lead">Tap the picture or the line that matches your place. We'll show you what it probably is and how to get it handled.</p>
-<div class="bn" aria-labelledby="bt1">
-      <div class="bh"><h2 id="bt1">Termites</h2><p>The three kinds we find in Southeast Texas, and the mud tube they leave behind.</p></div>
+    <p class="lead">Tap everything you've noticed, as many as you like. We'll put your list together so we know what to look for and can give you a price.</p>
+    <div class="bn" id="b-termites" style="--n:5" aria-labelledby="h-termites">
+      <div class="bh"><h2 id="h-termites">Termites</h2><p>Tap every one you've noticed.</p></div>
       <ul class="strip">
-      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="subterranean"><i>Photo: eastern subterranean termites</i></span><b>Eastern subterranean termites</b><span>Live in the soil and come up through mud tubes</span></a></li>
-      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="formosan"><i>Photo: formosan termites</i></span><b>Formosan termites</b><span>Big colonies that swarm around lights on spring evenings</span></a></li>
-      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="drywood"><i>Photo: drywood termites</i></span><b>Drywood termites</b><span>Live inside dry wood and push out tiny pellets</span></a></li>
-      <li><a class="card" href="/termite-control/" data-s="termite" data-k="That looks like"><span class="pic ph" data-photo="mudtube"><i>Photo: mud tube</i></span><b>A mud tube</b><span>Pencil-wide dirt tunnel up a slab, pier or wall</span></a></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="subterranean" data-s="termite" data-n="Eastern subterranean termites"><span class="pic ph" data-photo="subterranean"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M16 30.0639C23.732 30.0639 30 26.558 30 22.09C30 17.622 23.732 14 16 14C8.26801 14 2 17.622 2 22.09C2 26.558 8.26801 30.0639 16 30.0639Z" fill="#D3D3D3"/>
+<path d="M16 30.1101C23.1852 30.1101 29.01 26.9716 29.01 23.1001C29.01 19.2286 23.1852 16.0901 16 16.0901C8.81477 16.0901 2.98999 19.2286 2.98999 23.1001C2.98999 26.9716 8.81477 30.1101 16 30.1101Z" fill="#321B41"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Eastern subterranean termites</b><span class="sub">Live in the soil and come up through mud tubes</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="formosan" data-s="termite" data-n="Formosan termites"><span class="pic ph" data-photo="formosan"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M17.6512 22.27H13.7612C12.9712 22.27 12.3212 22.91 12.3312 23.7V27.59C12.3312 28.38 12.9712 29.02 13.7612 29.02H14.0093C14.3418 29.6109 14.9749 30.01 15.7012 30.01C16.4275 30.01 17.0605 29.6109 17.393 29.02H17.6512C18.4412 29.02 19.0812 28.38 19.0812 27.59V23.7C19.0812 22.91 18.4412 22.27 17.6512 22.27Z" fill="#9B9B9B"/>
+<path d="M18.1611 23.13C18.4011 23.13 18.5911 22.95 18.6111 22.72C18.6811 21.86 19.0511 19.77 21.0711 17.53C22.9611 16.04 24.2111 13.78 24.3611 11.22C24.3811 10.98 24.3911 10.82 24.3911 10.72V10.71V10.7C24.3911 10.65 24.3911 10.62 24.3911 10.62C24.3311 5.84 20.4611 2 15.6911 2C10.9211 2 7.05111 5.84 7.00111 10.6C7.00111 10.6 6.99111 10.84 7.03111 11.24C7.19111 13.78 8.43111 16.03 10.3211 17.52C12.3411 19.77 12.7411 21.86 12.8111 22.72C12.8311 22.95 13.0211 23.13 13.2611 23.13H18.1611Z" fill="#FCD53F"/>
+<path d="M15.7011 10.7C17.3211 10.7 18.6411 12.01 18.6611 13.63V13.71C18.6611 13.74 18.6611 13.78 18.6511 13.84C18.6011 14.68 18.1911 15.47 17.5311 15.99L17.4611 16.04L17.4011 16.1C16.3011 17.32 16.0711 20.42 16.0311 22.12H15.3811C15.3311 20.42 15.0911 17.32 13.9911 16.1L13.9311 16.04L13.8611 15.99C13.2011 15.47 12.7911 14.69 12.7411 13.82C12.7411 13.78 12.7311 13.75 12.7311 13.73V13.64C12.7611 12.02 14.0911 10.7 15.7011 10.7ZM15.7011 9.69995C13.5311 9.69995 11.7611 11.45 11.7411 13.62C11.7411 13.62 11.7411 13.73 11.7511 13.91C11.8211 15.07 12.3911 16.09 13.2511 16.77C14.4511 18.11 14.3911 23.13 14.3911 23.13H17.0311C17.0311 23.13 16.9511 18.11 18.1611 16.78C19.0211 16.1 19.5911 15.07 19.6611 13.9C19.6711 13.79 19.6711 13.72 19.6711 13.67C19.6711 13.65 19.6711 13.63 19.6711 13.63C19.6411 11.45 17.8811 9.69995 15.7011 9.69995Z" fill="#FFB02E"/>
+<path d="M19.1674 25.0525C19.4394 25.0049 19.6213 24.7458 19.5737 24.4738C19.526 24.2018 19.2669 24.0199 18.9949 24.0675L12.2549 25.2475C11.9829 25.2951 11.801 25.5542 11.8486 25.8262C11.8963 26.0983 12.1554 26.2801 12.4274 26.2325L19.1674 25.0525ZM19.1178 27.2025C19.3897 27.1546 19.5714 26.8954 19.5236 26.6234C19.4757 26.3514 19.2165 26.1698 18.9445 26.2176L12.2945 27.3876C12.0225 27.4355 11.8408 27.6947 11.8887 27.9667C11.9365 28.2386 12.1958 28.4203 12.4678 28.3725L19.1178 27.2025Z" fill="#D3D3D3"/>
+<path d="M13.7912 5.43997C12.6812 7.35997 13.2412 9.75997 15.0412 10.79C16.8412 11.82 19.1912 11.11 20.3012 9.18997C21.4112 7.26997 20.8512 4.86997 19.0512 3.83997C17.2512 2.80997 14.9012 3.51997 13.7912 5.43997Z" fill="#FFF478"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Formosan termites</b><span class="sub">Big colonies that swarm around lights on spring evenings</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="drywood" data-s="termite" data-n="Drywood termites"><span class="pic ph" data-photo="drywood"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M24 6.5H8V25.5C8 27.433 11.5817 29 16 29C20.4183 29 24 27.433 24 25.5V6.5Z" fill="#6D4534"/>
+<path d="M15.9999 9.99995C20.4182 9.99995 23.9999 8.43295 23.9999 6.49995C23.9999 4.56696 20.4182 2.99995 15.9999 2.99995C11.5817 2.99995 7.99994 4.56696 7.99994 6.49995C7.99994 7.13672 8.3207 7.68135 8.99994 8.19575C9.02224 8.21333 8.97697 8.17836 8.99994 8.19575V14.5C8.99994 14.7761 9.2238 15 9.49994 15C9.77608 15 9.99994 14.7761 9.99994 14.5V8.8151C10.0269 8.8289 9.97247 8.80148 9.99994 8.8151C11.4672 9.5655 13.5658 9.99995 15.9999 9.99995Z" fill="#A56953"/>
+<path d="M27.3536 10.7677L24 14.1213L24 25.5C24 26.3876 23.2447 27.1981 21.9999 27.8151V23.5C21.9999 23.2239 21.7761 23 21.4999 23C21.2264 23 21.0042 23.2196 21 23.4921V13.9142C21 13.2511 21.2634 12.6153 21.7322 12.1464L25.2322 8.64641C25.6228 8.25588 26.2559 8.25589 26.6464 8.64641L27.3536 9.35352C27.7441 9.74404 27.7441 10.3772 27.3536 10.7677Z" fill="#A56953"/>
+<path d="M4.14641 19.2677L7.99996 23.1213V25.5C7.99997 26.6053 9.17104 27.5909 11 28.2323V22.9142C11 22.2511 10.7366 21.6152 10.2677 21.1464L6.26773 17.1464C5.8772 16.7559 5.24404 16.7559 4.85352 17.1464L4.14641 17.8535C3.75588 18.244 3.75588 18.8772 4.14641 19.2677Z" fill="#A56953"/>
+<path d="M11.9999 15.5C11.9999 15.2239 12.2238 15 12.4999 15C12.7761 15 12.9999 15.2239 12.9999 15.5V19.5C12.9999 19.7761 12.7761 20 12.4999 20C12.2238 20 11.9999 19.7761 11.9999 19.5V15.5Z" fill="#A56953"/>
+<path d="M23 6.25C23 7.76878 19.866 9 16 9C12.134 9 9 7.76878 9 6.25C9 4.73122 12.134 3.5 16 3.5C19.866 3.5 23 4.73122 23 6.25Z" fill="#F3AD61"/>
+<path d="M16 8C18.7614 8 21 7.16053 21 6.125C21 5.08947 18.7614 4.25 16 4.25C13.2386 4.25 11 5.08947 11 6.125C11 7.16053 13.2386 8 16 8ZM16 7C14.3431 7 13 6.55228 13 6C13 5.44772 14.3431 5 16 5C17.6569 5 19 5.44772 19 6C19 6.55228 17.6569 7 16 7Z" fill="#6D4534"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Drywood termites</b><span class="sub">Live inside dry wood and push out tiny pellets</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="mudtube" data-s="termite" data-n="Mud tubes"><span class="pic ph" data-photo="mudtube"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M2 5C2 3.34315 3.34315 2 5 2H27C28.6569 2 30 3.34315 30 5V27C30 28.6569 28.6569 30 27 30H5C3.34315 30 2 28.6569 2 27V5Z" fill="#D3D3D3"/>
+<path d="M2 15H14C14.5523 15 15 14.5523 15 14V10C15 9.44772 14.5523 9 14 9H2V15Z" fill="#FF6723"/>
+<path d="M2 23V17H6C6.55228 17 7 17.4477 7 18V22C7 22.5523 6.55228 23 6 23H2Z" fill="#FF6723"/>
+<path d="M15 30V26C15 25.4477 14.5523 25 14 25H2V27C2 28.6569 3.34315 30 5 30H15Z" fill="#FF6723"/>
+<path d="M30 25H18C17.4477 25 17 25.4477 17 26V30H27C28.6569 30 30 28.6569 30 27V25Z" fill="#FF6723"/>
+<path d="M30 17V23H26C25.4477 23 25 22.5523 25 22V18C25 17.4477 25.4477 17 26 17H30Z" fill="#FF6723"/>
+<path d="M30 9H18C17.4477 9 17 9.44772 17 10V14C17 14.5523 17.4477 15 18 15H30V9Z" fill="#FF6723"/>
+<path d="M25 2V6C25 6.55228 25.4477 7 26 7H30V5C30 3.34315 28.6569 2 27 2H25Z" fill="#FF6723"/>
+<path d="M9 2V6C9 6.55228 9.44772 7 10 7H22C22.5523 7 23 6.55228 23 6V2H9Z" fill="#FF6723"/>
+<path d="M7 2H5C3.34315 2 2 3.34315 2 5V7H6C6.55228 7 7 6.55228 7 6V2Z" fill="#FF6723"/>
+<path d="M10 17C9.44772 17 9 17.4477 9 18V22C9 22.5523 9.44772 23 10 23H22C22.5523 23 23 22.5523 23 22V18C23 17.4477 22.5523 17 22 17H10Z" fill="#FF6723"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Mud tubes</b><span class="sub">Pencil-wide dirt tunnels up a slab, pier or wall</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="wings" data-s="termite" data-n="Swarmers or piles of wings"><span class="pic ph" data-photo="wings"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M6.93848 21.5947C6.3135 22.0949 5.18873 25.8774 6.12647 28.5348" stroke="#636363" stroke-width="3" stroke-linecap="round"/>
+<path d="M6.93839 21.5953C6.31341 22.0954 7.22006 26.8785 9.31405 28.5355" stroke="#9B9B9B" stroke-width="3" stroke-linecap="round"/>
+<path d="M7.73309 16.2824C8.20206 18.2207 7.12015 23.1172 13.4027 27.9945" stroke="#636363" stroke-width="4" stroke-linecap="round"/>
+<path d="M7.73257 16.2823C8.2015 18.2207 10.4836 23.6608 18.2364 26.1932" stroke="#9B9B9B" stroke-width="4" stroke-linecap="round"/>
+<path d="M7.98283 13.3125C8.10107 13.7403 12.3282 23.3797 21.7378 22.8482" stroke="#636363" stroke-width="4" stroke-linecap="round"/>
+<path d="M10.7657 14.0619C11.1721 13.2178 15.2674 19.3769 24.0831 18.7204" stroke="#9B9B9B" stroke-width="5" stroke-linecap="round"/>
+<path d="M11.0156 10.9668C11.1734 11.294 17.8835 16.1066 26.4289 13.8909" stroke="#636363" stroke-width="5" stroke-linecap="round"/>
+<path d="M10.0459 9.21986C10.4373 9.38674 19.4466 12.3523 27.0429 8.15768" stroke="#9B9B9B" stroke-width="6" stroke-linecap="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M29.3283 4.7537C30.0202 4.29805 30.2116 3.3678 29.756 2.67594C29.3003 1.98408 28.3701 1.7926 27.6782 2.24825C21.2659 6.47136 12.4631 6.07384 10.8778 6.00225C10.7648 5.99715 10.6885 5.9937 10.6523 5.9937C10.6275 5.9937 10.6028 5.99431 10.5783 5.9955C10.5531 5.99509 10.5279 5.99488 10.5026 5.99488C8.0838 5.99488 6.1106 7.90282 6.00556 10.296L3.0168 28.8407C2.92892 29.3859 3.29969 29.8992 3.84494 29.987C4.39019 30.0749 4.90344 29.7041 4.99132 29.1589L6.84852 17.6353C6.9997 18.166 7.23188 18.7105 7.57425 19.2455C7.77008 19.5516 8.17696 19.6408 8.48305 19.4448C8.78914 19.2488 8.87852 18.8418 8.68269 18.5358C8.35147 18.0181 8.15029 17.4862 8.03831 16.9718C8.41843 17.4142 8.8877 17.8321 9.46663 18.1835C9.77713 18.3719 10.1815 18.2726 10.3699 17.9616C10.5583 17.6507 10.4592 17.2458 10.1487 17.0573C9.59603 16.7218 9.16786 16.3057 8.83625 15.865C9.42589 16.2747 10.1377 16.6206 10.9831 16.8058C11.3379 16.8836 11.6884 16.6587 11.7659 16.3034C11.8434 15.9482 11.6186 15.5972 11.2638 15.5195C10.7258 15.4016 10.2541 15.1993 9.84373 14.9508C10.0588 14.9824 10.2788 14.9987 10.5026 14.9987C12.9887 14.9987 15.004 12.9831 15.004 10.4968C15.004 9.96987 14.9135 9.4641 14.7472 8.99417C15.4775 8.95609 16.2784 8.89451 17.1291 8.79865C20.7428 8.39146 25.3828 7.35217 29.3283 4.7537Z" fill="#BEBEBE"/>
+<path d="M9.50267 13.9648C11.9887 13.9648 14.0041 11.9492 14.0041 9.4629C14.0041 9.05725 13.9504 8.66412 13.8499 8.29024C13.7761 8.01602 14.1011 7.77661 14.2579 8.01334C14.7295 8.72514 15.0041 9.57879 15.0041 10.4966C15.0041 12.9829 12.9887 14.9985 10.5027 14.9985C9.5314 14.9985 8.63198 14.6909 7.89651 14.1677C7.66512 14.0031 7.91502 13.6864 8.18662 13.7694C8.6029 13.8964 9.0448 13.9648 9.50267 13.9648Z" fill="#DADADA"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Swarmers or piles of wings</b><span class="sub">Usually by a window or a light</span></button></li>
       </ul>
     </div>
-    <div class="bn" aria-labelledby="bt2">
-      <div class="bh"><h2 id="bt2">Roaches, ants and spiders</h2><p>What usually turns up in kitchens, bathrooms and baseboards here.</p></div>
+    <div class="bn" id="b-pests" style="--n:4" aria-labelledby="h-pests">
+      <div class="bh"><h2 id="h-pests">Roaches, ants and spiders</h2><p>What turns up in kitchens, bathrooms and baseboards.</p></div>
       <ul class="strip">
-      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="american-roach"><i>Photo: american cockroaches</i></span><b>American cockroaches</b><span>Large and reddish-brown, often come in from outside</span></a></li>
-      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="german-roach"><i>Photo: german cockroaches</i></span><b>German cockroaches</b><span>Small and tan, they stay in kitchens and bathrooms</span></a></li>
-      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="ants"><i>Photo: ants</i></span><b>Ants</b><span>Trails on the counter or mounds along the slab</span></a></li>
-      <li><a class="card" href="/pest-control/" data-s="pest" data-k="That looks like"><span class="pic ph" data-photo="spiders"><i>Photo: spiders</i></span><b>Spiders</b><span>Brown recluse and black widows hide in closets and garages</span></a></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="american-roach" data-s="pest" data-n="American cockroaches"><span class="pic ph" data-photo="american-roach"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M10.52 2C7.48001 2 5.01001 4.47 5.01001 7.51C5.01001 7.55 5.01001 7.59 5.02001 7.62V12.51C5.02001 12.78 5.24001 13 5.51001 13C5.78001 13 6.00001 12.78 6.00001 12.51V7.57C6.00001 5.05 8.03001 2.98 10.55 3C13.01 3.02 15.01 5.03 15.02 7.5C15.02 7.73 15.17 7.94 15.39 8C15.719 8.07977 16.0183 7.83146 16.02 7.52272C16.0218 7.83146 16.321 8.07977 16.65 8C16.87 7.94 17.02 7.73 17.02 7.5C17.03 5.03 19.03 3.02 21.49 3C24.01 2.98 26.04 5.05 26.04 7.57V12.51C26.04 12.78 26.26 13 26.53 13C26.8 13 27.02 12.78 27.02 12.51V7.62C27.03 7.59 27.03 7.55 27.03 7.51C27.03 4.47 24.56 2 21.52 2C18.4977 2 16.0225 4.45752 16.02 7.49687C16.0075 4.45752 13.5423 2 10.52 2Z" fill="#A56953"/>
+<path d="M13.28 28.46L14.59 29.5C15.43 30.17 16.62 30.17 17.46 29.5L18.76 28.46C19.7548 27.6669 20.4592 26.5883 20.7959 25.3892L17 12L16 11L15 12L11.2469 25.3892C11.5846 26.5851 12.2879 27.6621 13.28 28.46Z" fill="#A56953"/>
+<path d="M15 11.9999V19.71C15 22.21 13.54 24.45 11.26 25.44C11.1 24.9 11.02 24.33 11.02 23.75V21.5H8.57999C8.56999 21.5 8.55999 21.5 8.54999 21.51C8.53999 21.52 8.53999 21.53 8.53999 21.54L9.96999 26.53C10.1 27 10.01 27.49 9.71999 27.89C9.41999 28.28 8.96999 28.51 8.47999 28.51H7.76999C7.35999 28.51 7.01999 28.17 7.01999 27.76C7.01999 27.35 7.35999 27.01 7.76999 27.01H8.47999C8.48999 27.01 8.49999 27.01 8.51999 26.99C8.52999 26.97 8.52999 26.96 8.52999 26.95L7.09999 21.96C6.96999 21.49 7.05999 21 7.34999 20.61C7.63999 20.22 8.08999 20 8.57999 20H11.02V17.5667C10.9884 17.5439 10.9583 17.5183 10.93 17.49L9.34 15.9C9.25 15.81 9.15 15.8 9.1 15.81C9.05 15.81 8.95 15.83 8.87 15.93L6.88 18.29C6.48 18.74 5.92 19 5.32 19H4.75C4.34 19 4 18.67 4 18.25C4 17.83 4.34 17.5 4.75 17.5H5.32C5.47 17.5 5.62 17.43 5.72 17.32L7.71 14.96C8.04 14.57 8.52 14.33 9.03 14.31C9.54 14.29 10.04 14.48 10.4 14.84L11.02 15.46V13.88C11.02 12.84 11.86 12 12.9 12L12.09 11.9999C11.5827 11.9999 11.1893 11.6117 11.1451 11.1419L10.98 11.0899C10.03 10.7899 9.38999 9.91988 9.38999 8.91988V6.93988C9.38999 6.65988 9.23999 6.39988 8.98999 6.25988L8.40999 5.94988C8.04999 5.74988 7.90999 5.29988 8.10999 4.92988C8.30999 4.56988 8.75999 4.42988 9.12999 4.62988L9.69999 4.93988C10.43 5.33988 10.88 6.09988 10.88 6.92988V8.90988C10.88 9.24988 11.1 9.54988 11.42 9.64988L11.5964 9.70505C11.9899 8.95334 12.5639 8.31162 13.2616 7.84209C13.7147 6.76012 14.7836 6 16.03 6C17.2769 6 18.3461 6.76072 18.7989 7.84338C19.4957 8.31032 20.069 8.94747 20.4581 9.69427L20.6 9.64988C20.92 9.54988 21.14 9.24988 21.14 8.90988V6.92988C21.14 6.09988 21.59 5.33988 22.32 4.93988L22.89 4.62988C23.26 4.42988 23.71 4.56988 23.91 4.92988C24.11 5.29988 23.97 5.74988 23.61 5.94988L23.04 6.25988C22.79 6.39988 22.64 6.65988 22.64 6.93988V8.92988C22.64 9.92988 22 10.7999 21.05 11.0999L20.9007 11.1466C20.8514 11.6143 20.4656 11.9999 19.96 11.9999L19.14 12C20.18 12 21.02 12.84 21.02 13.88V15.54L21.72 14.84C22.08 14.48 22.58 14.29 23.09 14.31C23.6 14.33 24.08 14.57 24.41 14.96L26.4 17.32C26.5 17.43 26.65 17.5 26.8 17.5H27.37C27.78 17.5 28.12 17.84 28.12 18.25C28.12 18.66 27.78 19 27.37 19H26.8C26.2 19 25.64 18.74 25.24 18.29L23.25 15.93C23.17 15.83 23.07 15.81 23.02 15.81C22.97 15.8 22.87 15.81 22.78 15.9L21.19 17.49C21.1386 17.5414 21.0812 17.5837 21.02 17.6169V20H23.46C23.95 20 24.39 20.22 24.69 20.62C24.98 21 25.07 21.49 24.94 21.96L23.51 26.95C23.51 26.96 23.51 26.97 23.52 26.99C23.54 27.01 23.55 27.01 23.56 27.01H24.27C24.68 27.01 25.02 27.35 25.02 27.76C25.02 28.17 24.68 28.51 24.27 28.51H23.56C23.07 28.51 22.62 28.28 22.32 27.89C22.03 27.49 21.94 27 22.07 26.53L23.5 21.54C23.5 21.53 23.5 21.52 23.49 21.51C23.48 21.5 23.47 21.5 23.46 21.5H21.02V23.75C21.02 24.33 20.94 24.9 20.78 25.44C18.5 24.45 17 22.21 17 19.71V12L15 11.9999Z" fill="#6D4534"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>American cockroaches</b><span class="sub">Large and reddish-brown, often come in from outside</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="german-roach" data-s="pest" data-n="German cockroaches"><span class="pic ph" data-photo="german-roach"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M10.52 2C7.48001 2 5.01001 4.47 5.01001 7.51C5.01001 7.55 5.01001 7.59 5.02001 7.62V12.51C5.02001 12.78 5.24001 13 5.51001 13C5.78001 13 6.00001 12.78 6.00001 12.51V7.57C6.00001 5.05 8.03001 2.98 10.55 3C13.01 3.02 15.01 5.03 15.02 7.5C15.02 7.73 15.17 7.94 15.39 8C15.719 8.07977 16.0183 7.83146 16.02 7.52272C16.0218 7.83146 16.321 8.07977 16.65 8C16.87 7.94 17.02 7.73 17.02 7.5C17.03 5.03 19.03 3.02 21.49 3C24.01 2.98 26.04 5.05 26.04 7.57V12.51C26.04 12.78 26.26 13 26.53 13C26.8 13 27.02 12.78 27.02 12.51V7.62C27.03 7.59 27.03 7.55 27.03 7.51C27.03 4.47 24.56 2 21.52 2C18.4977 2 16.0225 4.45752 16.02 7.49687C16.0075 4.45752 13.5423 2 10.52 2Z" fill="#A56953"/>
+<path d="M13.28 28.46L14.59 29.5C15.43 30.17 16.62 30.17 17.46 29.5L18.76 28.46C19.7548 27.6669 20.4592 26.5883 20.7959 25.3892L17 12L16 11L15 12L11.2469 25.3892C11.5846 26.5851 12.2879 27.6621 13.28 28.46Z" fill="#A56953"/>
+<path d="M15 11.9999V19.71C15 22.21 13.54 24.45 11.26 25.44C11.1 24.9 11.02 24.33 11.02 23.75V21.5H8.57999C8.56999 21.5 8.55999 21.5 8.54999 21.51C8.53999 21.52 8.53999 21.53 8.53999 21.54L9.96999 26.53C10.1 27 10.01 27.49 9.71999 27.89C9.41999 28.28 8.96999 28.51 8.47999 28.51H7.76999C7.35999 28.51 7.01999 28.17 7.01999 27.76C7.01999 27.35 7.35999 27.01 7.76999 27.01H8.47999C8.48999 27.01 8.49999 27.01 8.51999 26.99C8.52999 26.97 8.52999 26.96 8.52999 26.95L7.09999 21.96C6.96999 21.49 7.05999 21 7.34999 20.61C7.63999 20.22 8.08999 20 8.57999 20H11.02V17.5667C10.9884 17.5439 10.9583 17.5183 10.93 17.49L9.34 15.9C9.25 15.81 9.15 15.8 9.1 15.81C9.05 15.81 8.95 15.83 8.87 15.93L6.88 18.29C6.48 18.74 5.92 19 5.32 19H4.75C4.34 19 4 18.67 4 18.25C4 17.83 4.34 17.5 4.75 17.5H5.32C5.47 17.5 5.62 17.43 5.72 17.32L7.71 14.96C8.04 14.57 8.52 14.33 9.03 14.31C9.54 14.29 10.04 14.48 10.4 14.84L11.02 15.46V13.88C11.02 12.84 11.86 12 12.9 12L12.09 11.9999C11.5827 11.9999 11.1893 11.6117 11.1451 11.1419L10.98 11.0899C10.03 10.7899 9.38999 9.91988 9.38999 8.91988V6.93988C9.38999 6.65988 9.23999 6.39988 8.98999 6.25988L8.40999 5.94988C8.04999 5.74988 7.90999 5.29988 8.10999 4.92988C8.30999 4.56988 8.75999 4.42988 9.12999 4.62988L9.69999 4.93988C10.43 5.33988 10.88 6.09988 10.88 6.92988V8.90988C10.88 9.24988 11.1 9.54988 11.42 9.64988L11.5964 9.70505C11.9899 8.95334 12.5639 8.31162 13.2616 7.84209C13.7147 6.76012 14.7836 6 16.03 6C17.2769 6 18.3461 6.76072 18.7989 7.84338C19.4957 8.31032 20.069 8.94747 20.4581 9.69427L20.6 9.64988C20.92 9.54988 21.14 9.24988 21.14 8.90988V6.92988C21.14 6.09988 21.59 5.33988 22.32 4.93988L22.89 4.62988C23.26 4.42988 23.71 4.56988 23.91 4.92988C24.11 5.29988 23.97 5.74988 23.61 5.94988L23.04 6.25988C22.79 6.39988 22.64 6.65988 22.64 6.93988V8.92988C22.64 9.92988 22 10.7999 21.05 11.0999L20.9007 11.1466C20.8514 11.6143 20.4656 11.9999 19.96 11.9999L19.14 12C20.18 12 21.02 12.84 21.02 13.88V15.54L21.72 14.84C22.08 14.48 22.58 14.29 23.09 14.31C23.6 14.33 24.08 14.57 24.41 14.96L26.4 17.32C26.5 17.43 26.65 17.5 26.8 17.5H27.37C27.78 17.5 28.12 17.84 28.12 18.25C28.12 18.66 27.78 19 27.37 19H26.8C26.2 19 25.64 18.74 25.24 18.29L23.25 15.93C23.17 15.83 23.07 15.81 23.02 15.81C22.97 15.8 22.87 15.81 22.78 15.9L21.19 17.49C21.1386 17.5414 21.0812 17.5837 21.02 17.6169V20H23.46C23.95 20 24.39 20.22 24.69 20.62C24.98 21 25.07 21.49 24.94 21.96L23.51 26.95C23.51 26.96 23.51 26.97 23.52 26.99C23.54 27.01 23.55 27.01 23.56 27.01H24.27C24.68 27.01 25.02 27.35 25.02 27.76C25.02 28.17 24.68 28.51 24.27 28.51H23.56C23.07 28.51 22.62 28.28 22.32 27.89C22.03 27.49 21.94 27 22.07 26.53L23.5 21.54C23.5 21.53 23.5 21.52 23.49 21.51C23.48 21.5 23.47 21.5 23.46 21.5H21.02V23.75C21.02 24.33 20.94 24.9 20.78 25.44C18.5 24.45 17 22.21 17 19.71V12L15 11.9999Z" fill="#6D4534"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>German cockroaches</b><span class="sub">Small and tan, they stay in kitchens and bathrooms</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="ants" data-s="pest" data-n="Ants in the house"><span class="pic ph" data-photo="ants"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M2.01001 2.43994C2.01001 2.1638 2.23387 1.93994 2.51001 1.93994C6.16615 1.93994 9.12001 4.8938 9.12001 8.54994C9.12001 8.82608 8.89615 9.04994 8.62001 9.04994C8.34387 9.04994 8.12001 8.82608 8.12001 8.54994C8.12001 5.44608 5.61387 2.93994 2.51001 2.93994C2.23387 2.93994 2.01001 2.71608 2.01001 2.43994Z" fill="#533566"/>
+<path d="M16.8307 15.9566C17.0554 15.796 17.1074 15.4837 16.9468 15.2591C16.7862 15.0344 16.4739 14.9825 16.2493 15.143L15.7141 15.5255C15.6744 15.5154 15.6328 15.51 15.59 15.51C15.3272 15.51 15.1117 15.7128 15.0915 15.9705L9.63628 19.8693C8.64813 19.0569 7.33505 18.6673 6.05126 18.6673C4.62519 18.6673 3.16467 19.148 2.15646 20.1563C1.96119 20.3515 1.96119 20.6681 2.15646 20.8634C2.35172 21.0586 2.6683 21.0586 2.86356 20.8634C3.64535 20.0816 4.82983 19.6673 6.05126 19.6673C7.27259 19.6673 8.46028 20.0815 9.24744 20.8643C9.42042 21.0364 9.69227 21.0584 9.89074 20.9166L14.3964 17.6964L7.186 29.2348C7.03966 29.469 7.11087 29.7774 7.34504 29.9238C7.57922 30.0701 7.88769 29.9989 8.03403 29.7647L15.09 18.4735V29.5C15.09 29.7762 15.3139 30 15.59 30C15.8661 30 16.09 29.7762 16.09 29.5V16.8733L16.464 16.2747C16.4816 16.2467 16.496 16.2175 16.5074 16.1877L16.8307 15.9566Z" fill="#533566"/>
+<path d="M13.0201 16.0369C12.0207 16.8332 10.4005 17 8.57001 17C5.53001 17 3.07001 16.54 3.07001 13.5C3.07001 10.46 5.53001 8 8.57001 8C11.61 8 14.07 10.46 14.07 13.5C14.07 13.5766 14.0684 13.6516 14.0654 13.725C14.5948 13.267 15.2851 12.99 16.04 12.99C17.7079 12.99 19.06 14.3421 19.06 16.01C19.06 16.1999 19.0425 16.3857 19.009 16.5659C19.6435 15.5478 20.7032 14.9399 22.47 14.9399C26.63 14.9399 30 18.3099 30 22.4699C30 26.6299 26.63 29.9999 22.47 29.9999C18.31 29.9999 18.07 26.6299 18.07 22.4699C18.07 20.6976 18.1136 19.0687 18.4853 17.7827C17.9364 18.5385 17.0456 19.03 16.04 19.03C14.3811 19.03 13.0346 17.6924 13.0201 16.0369Z" fill="#635994"/>
+<path d="M6.56 10.52C6.97 10.52 7.31 10.85 7.31 11.27V12.15C7.31 12.56 6.98 12.9 6.56 12.9C6.15 12.9 5.81 12.57 5.81 12.15V11.27C5.82 10.86 6.15 10.52 6.56 10.52Z" fill="#533566"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Ants in the house</b><span class="sub">Trails on the counter or along the baseboards</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="spiders" data-s="pest" data-n="Spiders"><span class="pic ph" data-photo="spiders"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M26.23 3C26.23 2.72386 26.0061 2.5 25.73 2.5C25.4538 2.5 25.23 2.72386 25.23 3C25.23 6.19578 23.3825 9.09858 20.4794 10.4465L19.411 10.9443C19.3774 10.9293 19.3438 10.9145 19.3101 10.8999C19.7401 10.2799 19.9901 9.52992 19.9901 8.72992C19.9901 7.31573 19.2219 6.08122 18.08 5.4208V4.37C18.08 3.62 17.47 3 16.71 3V4.94776C16.5336 4.92282 16.3533 4.90991 16.1701 4.90991C15.9833 4.90991 15.7996 4.92331 15.62 4.9492V3C14.86 3 14.25 3.62 14.25 4.37V5.42666C13.1137 6.0885 12.35 7.3199 12.35 8.72992C12.35 9.53992 12.6 10.2899 13.03 10.8999C12.9944 10.9151 12.9588 10.9306 12.9234 10.9463L11.8511 10.4467C8.94803 9.09886 7.09999 6.19578 7.09999 3C7.09999 2.72386 6.87613 2.5 6.59999 2.5C6.32384 2.5 6.09999 2.72386 6.09999 3C6.09999 6.58415 8.17247 9.84122 11.4292 11.3534L11.8282 11.5393C10.7723 12.2226 9.88813 13.1482 9.25371 14.2368C6.36404 13.3463 4.133 10.9458 3.48909 7.91607C3.43168 7.64597 3.16618 7.47354 2.89607 7.53094C2.62596 7.58835 2.45353 7.85386 2.51094 8.12396C3.21881 11.4546 5.64361 14.1077 8.80046 15.1421C8.45441 15.9592 8.24028 16.8454 8.18459 17.7739C5.33068 18.9359 3.17204 21.4555 2.51094 24.566C2.45353 24.8361 2.62596 25.1017 2.89607 25.1591C3.16618 25.2165 3.43168 25.044 3.48909 24.7739C4.05168 22.1269 5.82583 19.96 8.19227 18.861C8.29718 20.275 8.76922 21.5864 9.51347 22.7002C7.38182 24.4247 6.09999 27.0412 6.09999 29.86C6.09999 30.1361 6.32384 30.36 6.59999 30.36C6.87613 30.36 7.09999 30.1361 7.09999 29.86C7.09999 27.3567 8.23354 25.0331 10.1201 23.4958C11.5867 25.1892 13.7528 26.2599 16.1701 26.2599C18.585 26.2599 20.7492 25.1912 22.2158 23.5007C24.0988 25.038 25.23 27.3593 25.23 29.86C25.23 30.1361 25.4538 30.36 25.73 30.36C26.0061 30.36 26.23 30.1361 26.23 29.86C26.23 27.0441 24.9508 24.4301 22.8231 22.7056C23.5686 21.5917 24.0417 20.28 24.1475 18.8656C26.5091 19.966 28.2791 22.1305 28.8409 24.7739C28.8984 25.044 29.1639 25.2165 29.434 25.1591C29.7041 25.1017 29.8765 24.8361 29.8191 24.566C29.1588 21.4592 27.0045 18.9419 24.1557 17.778C24.1 16.8468 23.8842 15.9586 23.5356 15.1401C26.6895 14.1043 29.1117 11.4525 29.8191 8.12396C29.8765 7.85386 29.7041 7.58835 29.434 7.53094C29.1639 7.47354 28.8984 7.64597 28.8409 7.91607C28.1973 10.9443 25.9681 13.3441 23.0804 14.2356C22.4438 13.1481 21.558 12.2234 20.5029 11.5387L20.9005 11.3535C24.1573 9.84131 26.23 6.58416 26.23 3Z" fill="#635994"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Spiders</b><span class="sub">Brown recluse and black widows hide in closets and garages</span></button></li>
       </ul>
     </div>
-    <h2 class="pickh" id="pickh">Or tap what's going on</h2>
-    <ul class="grid" id="grid">
-      <li><a class="clue" href="/termite-control/" data-s="termite" data-k="Mud tubes usually mean"><div><b>Mud tubes on the slab or a wall</b><span>Thin dirt lines climbing up</span></div></a></li>
-      <li><a class="clue" href="/termite-control/" data-s="termite" data-k="Piles of small wings usually mean"><div><b>Little wings by a window or light</b><span>Often after a warm spring rain</span></div></a></li>
-      <li><a class="clue" href="/pest-control/" data-s="pest" data-k="That sounds like"><div><b>Roaches, ants or spiders inside</b><span>Kitchen, bathrooms, baseboards</span></div></a></li>
-      <li><a class="clue" href="/rodent-control/" data-s="rodent" data-k="Noises and droppings usually mean"><div><b>Scratching or droppings up top</b><span>Attic, walls, pantry shelves</span></div></a></li>
-      <li><a class="clue" href="/mosquito-control/" data-s="mosquito" data-k="That sounds like"><div><b>Getting eaten alive outside</b><span>Can't sit in the yard at dusk</span></div></a></li>
-      <li><a class="clue" href="/bee-wasp-removal/" data-s="bee" data-k="That sounds like"><div><b>A nest under the eaves or in a shed</b><span>Bees, wasps, hornets</span></div></a></li>
-      <li><a class="clue" href="/lawn-pest-treatments/" data-s="lawn" data-k="That sounds like"><div><b>Mounds or dead patches in the lawn</b><span>Fire ants, chinch bugs, fleas</span></div></a></li>
-      <li><a class="clue" href="/wdi-inspections/" data-s="wdi" data-k="You need"><div><b>I'm buying or selling a house</b><span>WDI report for the closing</span></div></a></li>
-      <li><a class="clue" href="/commercial-pest-control/" data-s="commercial" data-k="You need"><div><b>It's for a business</b><span>Restaurants, offices, warehouses, rentals</span></div></a></li>
-    </ul>
+    <div class="bn" id="b-rodents" style="--n:4" aria-labelledby="h-rodents">
+      <div class="bh"><h2 id="h-rodents">Rats and mice</h2><p>Usually heard before they're seen.</p></div>
+      <ul class="strip">
+        <li><button type="button" class="card" aria-pressed="false" data-id="rats" data-s="rodent" data-n="Rats"><span class="pic ph" data-photo="rats"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M10.32 10.64C12.7059 10.64 14.64 8.70587 14.64 6.32C14.64 3.93413 12.7059 2 10.32 2C7.93413 2 6 3.93413 6 6.32C6 8.70587 7.93413 10.64 10.32 10.64Z" fill="#212121"/>
+<path d="M13.34 2C15.73 2 17.67 3.94 17.67 6.33C17.67 6.43325 17.6664 6.53565 17.6593 6.63707L19.32 6.20999C24.884 5.00562 29.9526 9.40868 29.9997 15.0902C29.9999 15.0934 30 15.0967 30 15.1V19.89C30 21.62 29.6 23.02 27.87 23.02H22.22C20.7322 23.02 19.8822 22.2115 19.4833 21.01H16.41C15.01 21.01 13.68 20.49 12.48 19.91L12.1971 21L10.5 21.5L8.94931 21L9.75001 17.87C8.99507 17.0464 8.38614 16.0768 7.97172 15H4.14C2.96 15 2 14.04 2 12.86C2 12.16 2.34 11.51 2.91 11.11L9.03 6.82C9.01 6.66 9 6.5 9 6.33C9 3.94 10.95 2 13.34 2Z" fill="#636363"/>
+<path d="M16.58 6.32996C16.58 8.12488 15.1249 9.57996 13.33 9.57996C11.5351 9.57996 10.08 8.12488 10.08 6.32996C10.08 4.53503 11.5351 3.07996 13.33 3.07996C15.1249 3.07996 16.58 4.53503 16.58 6.32996Z" fill="#FF8687"/>
+<path d="M24.63 24.0201C25.5684 24.0201 26.4177 23.6357 27.0289 23.016C28.6821 22.9336 29.9955 21.5714 30 19.8986V20.6501C30 23.6101 27.59 26.0201 24.63 26.0201L18.99 26.0101C18.44 26.0101 18 26.4501 18 27.0001C18 27.5501 18.44 27.9901 18.99 27.9901L23.01 28.0001C23.56 28.0001 24.01 28.4501 24.01 29.0001C24 29.5601 23.55 30.0001 23 30.0001L18.98 29.9901C17.34 29.9901 16 28.6501 16 27.0001C16 25.3501 17.34 24.0101 18.99 24.0101L24.63 24.0201Z" fill="#FF8687"/>
+<path d="M19.7321 21C20.3626 22.0969 21.4955 22.8684 22.8167 23H17.1111C16.4938 23 16 22.5556 16 22C16 21.4444 16.4938 21 17.1111 21H19.7321Z" fill="#FF8687"/>
+<path d="M8.95003 21L8.54003 22.61C8.49003 22.8 8.64003 23 8.84003 23H11C11.42 23 11.73 22.8 11.87 22.26L12.19 21H8.95003Z" fill="#FF8687"/>
+<path d="M7.62 11.81C7.62 12.2574 7.25735 12.62 6.81 12.62C6.36265 12.62 6 12.2574 6 11.81C6 11.3626 6.36265 11 6.81 11C7.25735 11 7.62 11.3626 7.62 11.81Z" fill="#1C1C1C"/>
+<path d="M2 12.84C2 12.46 2.1 12.09 2.29 11.77C2.75 11.9 3.08 12.31 3.08 12.81C3.08 13.32 2.73 13.74 2.26 13.86C2.09 13.56 2 13.21 2 12.84Z" fill="#1C1C1C"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Rats</b><span class="sub">Roof rats and Norway rats</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="mice" data-s="rodent" data-n="Mice"><span class="pic ph" data-photo="mice"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M10.32 10.64C12.7059 10.64 14.64 8.70587 14.64 6.32C14.64 3.93413 12.7059 2 10.32 2C7.93413 2 6 3.93413 6 6.32C6 8.70587 7.93413 10.64 10.32 10.64Z" fill="#B4ACBC"/>
+<path d="M13.34 2C15.73 2 17.67 3.94 17.67 6.33C17.67 6.43325 17.6664 6.53565 17.6593 6.63707L19.32 6.20999C24.884 5.00562 29.9526 9.40868 29.9997 15.0902C29.9999 15.0934 30 15.0967 30 15.1V19.89C30 21.62 29.6 23.02 27.87 23.02H22.22C20.7322 23.02 19.8822 22.2115 19.4833 21.01H16.41C15.01 21.01 13.68 20.49 12.48 19.91L12.1971 21L10.5 21.5L8.94931 21L9.75001 17.87C8.99507 17.0464 8.38614 16.0768 7.97172 15H4.14C2.96 15 2 14.04 2 12.86C2 12.16 2.34 11.51 2.91 11.11L9.03 6.82C9.01 6.66 9 6.5 9 6.33C9 3.94 10.95 2 13.34 2Z" fill="#CDC4D6"/>
+<path d="M13.33 9.57996C15.1249 9.57996 16.58 8.12488 16.58 6.32996C16.58 4.53503 15.1249 3.07996 13.33 3.07996C11.5351 3.07996 10.08 4.53503 10.08 6.32996C10.08 8.12488 11.5351 9.57996 13.33 9.57996Z" fill="#FF8687"/>
+<path d="M27.0289 23.016C26.4177 23.6357 25.5684 24.0201 24.63 24.0201L18.99 24.0101C17.34 24.0101 16 25.3501 16 27.0001C16 28.6501 17.34 29.9901 18.98 29.9901L23 30.0001C23.55 30.0001 24 29.5601 24.01 29.0001C24.01 28.4501 23.56 28.0001 23.01 28.0001L18.99 27.9901C18.44 27.9901 18 27.5501 18 27.0001C18 26.4501 18.44 26.0101 18.99 26.0101L24.63 26.0201C27.59 26.0201 30 23.6101 30 20.6501V19.8986C29.9955 21.5714 28.6821 22.9336 27.0289 23.016Z" fill="#FF8687"/>
+<path d="M22.8167 23C21.4955 22.8684 20.3626 22.0969 19.7321 21H17.1111C16.4938 21 16 21.4444 16 22C16 22.5556 16.4938 23 17.1111 23H22.8167Z" fill="#FF8687"/>
+<path d="M8.54003 22.61L8.95003 21H12.19L11.87 22.26C11.73 22.8 11.42 23 11 23H8.84003C8.64003 23 8.49003 22.8 8.54003 22.61Z" fill="#FF8687"/>
+<path d="M2 12.84C2 12.46 2.1 12.09 2.29 11.77C2.75 11.9 3.08 12.31 3.08 12.81C3.08 13.32 2.73 13.74 2.26 13.86C2.09 13.56 2 13.21 2 12.84Z" fill="#FF8687"/>
+<path d="M6.81 12.62C7.25735 12.62 7.62 12.2574 7.62 11.81C7.62 11.3626 7.25735 11 6.81 11C6.36265 11 6 11.3626 6 11.81C6 12.2574 6.36265 12.62 6.81 12.62Z" fill="#1C1C1C"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Mice</b><span class="sub">Small, quick and into the pantry</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="droppings" data-s="rodent" data-n="Droppings"><span class="pic ph" data-photo="droppings"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M29 15.0746C27.73 15.0746 26.62 14.0446 26.62 12.7646C26.62 11.4512 27.7165 10.4546 29 10.4546V8.4246C29 7.5546 28.2 6.90459 27.35 7.09459L16.4103 6.3783L5.07001 12.0046C4.45001 12.1446 4 12.6946 4 13.3346V22.3446C5.17 22.3446 6.12001 23.2946 6.12001 24.4646C6.12001 25.6346 5.17 26.5846 4 26.5846V28.5946C4 29.4646 4.80001 30.1146 5.65001 29.9246L27.93 25.0146C28.55 24.8746 29 24.3246 29 23.6846C29 22.8736 29 15.3047 29 15.0746Z" fill="#FCD53F"/>
+<path d="M15.74 2.56459L4.71997 12.1246L28.07 7.13459L18.29 2.24459C17.45 1.82459 16.45 1.95459 15.74 2.56459Z" fill="#FFB02E"/>
+<path d="M24.4799 16.4346C24.4799 18.4615 22.8368 20.1046 20.8099 20.1046C18.783 20.1046 17.1399 18.4615 17.1399 16.4346C17.1399 14.4077 18.783 12.7646 20.8099 12.7646C22.8368 12.7646 24.4799 14.4077 24.4799 16.4346Z" fill="#FFB02E"/>
+<path d="M12.61 21.9846C13.7808 21.9846 14.73 21.0354 14.73 19.8646C14.73 18.6937 13.7808 17.7446 12.61 17.7446C11.4391 17.7446 10.49 18.6937 10.49 19.8646C10.49 21.0354 11.4391 21.9846 12.61 21.9846Z" fill="#FFB02E"/>
+<path d="M18.9599 23.1246C18.9599 23.7542 18.4495 24.2646 17.8199 24.2646C17.1903 24.2646 16.6799 23.7542 16.6799 23.1246C16.6799 22.495 17.1903 21.9846 17.8199 21.9846C18.4495 21.9846 18.9599 22.495 18.9599 23.1246Z" fill="#FFB02E"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Droppings</b><span class="sub">In the attic, cabinets or garage</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="noises" data-s="rodent" data-n="Noises at night"><span class="pic ph" data-photo="noises"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M7.125 23.1562V11.0938C7.125 6.25 10.875 2.03125 16.4688 2.03125C23.6094 2.03125 26 8.1875 26 11.0938C26 14.4219 24.4358 16.5279 22.9062 19.1094L20.2197 23.9629C20.0102 24.3469 19.8019 24.7245 19.5938 25.0938C18.6719 26.625 16.9844 30.0312 13.0625 30.0312C9.9375 30.0312 7.125 27.1406 7.125 23.1562Z" fill="#FFC83D"/>
+<path d="M10.9922 9.84375C10.9922 9.83077 10.9927 9.81791 10.9937 9.80518C11.0531 7.89723 12.9261 5.03125 16.9844 5.03125C21.1094 5.03125 22.9844 10.0625 22.9844 12C22.9844 13.3438 21 13.3281 21 12C21 10.3125 19.4531 7.01562 16.6562 7.01562C14.5173 7.01562 12.0981 8.37514 11.9919 9.82689L11.9922 9.84375L11.9922 12.1347C13.2281 13.2899 19.4856 19.1388 19.7812 19.4062C20.1094 19.7031 19.8906 20.0469 19.5625 19.9062C19.2673 19.7798 13.207 15.7845 11.9922 14.983L11.9922 17.9956C12.0055 17.9952 12.0189 17.9948 12.0326 17.9945C12.4554 17.9828 13.0468 17.9665 13.6753 18.0963C14.4898 18.2645 15.3836 18.6725 16.2541 19.5942C16.4437 19.7949 16.4347 20.1114 16.2339 20.301C16.0332 20.4906 15.7167 20.4816 15.5271 20.2808C14.8039 19.515 14.0962 19.2043 13.4731 19.0756C12.9705 18.9718 12.5308 18.9831 12.1156 18.9937C12.0743 18.9948 12.0331 18.9958 11.9922 18.9968L11.9922 25.2031C11.9922 25.2796 12.0107 25.3293 12.041 25.3712C12.0639 25.4028 12.1035 25.4434 12.1722 25.4873C14.0148 25.6687 14.7653 24.2089 15.3895 22.995C15.8153 22.1668 16.1822 21.4531 16.7969 21.4531C17.9844 21.4531 18.1806 22.4544 17.9844 23.8281C17.6406 26.2344 15.125 27 13.9688 27C12.9005 27 11.2654 26.6432 11.0227 25.4922C11.0021 25.3977 10.9922 25.301 10.9922 25.2031V9.84375Z" fill="#D67D00"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Noises at night</b><span class="sub">Scratching in the attic or the walls</span></button></li>
+      </ul>
+    </div>
+    <div class="bn" id="b-outside" style="--n:4" aria-labelledby="h-outside">
+      <div class="bh"><h2 id="h-outside">Mosquitoes, bees and wasps</h2><p>The things that keep you off the porch.</p></div>
+      <ul class="strip">
+        <li><button type="button" class="card" aria-pressed="false" data-id="mosquitoes" data-s="mosquito" data-n="Mosquitoes"><span class="pic ph" data-photo="mosquitoes"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M11.5 18C11.7761 18 12 18.2239 12 18.5V23.5C12 26.063 10.9209 27.7131 9.54215 28.7058C8.18889 29.6801 6.58001 30 5.49999 30C5.22385 30 4.99999 29.7761 4.99999 29.5C4.99999 29.2239 5.22385 29 5.49999 29C6.41998 29 7.81109 28.7199 8.95784 27.8942C10.0791 27.0869 11 25.737 11 23.5V18.5C11 18.2239 11.2239 18 11.5 18Z" fill="#402A32"/>
+<path d="M16 18.5C16 18.2239 15.7761 18 15.5 18C15.2239 18 15 18.2239 15 18.5V23.5C15 25.8781 16.0917 27.4778 17.4517 28.4888C18.7918 29.4849 20.3864 29.9089 21.4585 29.9983C21.7337 30.0212 21.9753 29.8167 21.9983 29.5415C22.0212 29.2663 21.8167 29.0247 21.5415 29.0017C20.6136 28.9244 19.2082 28.5484 18.0483 27.6862C16.9083 26.8388 16 25.5219 16 23.5V18.5Z" fill="#402A32"/>
+<path d="M14 19.5C14 19.2239 13.7761 19 13.5 19C13.2239 19 13 19.2239 13 19.5V29.5C13 29.7761 13.2239 30 13.5 30C13.7761 30 14 29.7761 14 29.5V19.5Z" fill="#402A32"/>
+<path d="M2.64922 29.8181L8.25598 19.8355L7.01497 19.0745L2.03223 29.4978C1.9485 29.6729 2.02439 29.8827 2.20081 29.9638C2.36541 30.0394 2.56051 29.976 2.64922 29.8181Z" fill="#402A32"/>
+<path d="M16.1312 19.1095L26.1356 28.6647C26.5667 29.0764 27.2459 29.0743 27.6743 28.6599C28.0225 28.3231 28.1122 27.7996 27.896 27.3662L21.7205 14.9866C20.7747 13.0905 18.3817 12.4513 16.6163 13.6233C14.733 14.8735 14.4965 17.5482 16.1312 19.1095Z" fill="#8C5543"/>
+<path d="M13.5 20C15.9853 20 18 17.9853 18 15.5C18 13.9387 17.2048 12.563 15.9974 11.756L15.6437 11L14.7485 11.1754C14.3521 11.0612 13.9332 11 13.5 11C11.0147 11 9 13.0147 9 15.5C9 17.9853 11.0147 20 13.5 20Z" fill="#7D4533"/>
+<path d="M8 21C9.10457 21 10 20.1046 10 19C10 17.8954 9.10457 17 8 17C6.89543 17 6 17.8954 6 19C6 20.1046 6.89543 21 8 21Z" fill="#7D4533"/>
+<path d="M8.125 19.5C8.125 19.8452 7.84518 20.125 7.5 20.125C7.15482 20.125 6.875 19.8452 6.875 19.5C6.875 19.1548 7.15482 18.875 7.5 18.875C7.84518 18.875 8.125 19.1548 8.125 19.5Z" fill="#212121"/>
+<path d="M15.2361 13.0289L21.1263 7.33334L26.4104 2.5475C27.2622 1.77598 28.5695 1.8083 29.3821 2.62098C30.3627 3.60157 30.1759 5.23948 28.9997 5.97406L23.2104 9.58966L15.9183 13.922C15.6659 14.0719 15.3408 14.0039 15.1697 13.7654C15.0061 13.5374 15.0343 13.2239 15.2361 13.0289Z" fill="#F4F4F4"/>
+<path d="M17.9051 3.03523L14.7306 11.1703C15.1925 11.3014 15.6242 11.5043 16.0127 11.7663L20.7383 4.48859C21.4112 3.45236 20.7059 2.07689 19.4718 2.01841C18.7854 1.98589 18.1549 2.39512 17.9051 3.03523Z" fill="#F4F4F4"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Mosquitoes</b><span class="sub">Can't sit in the yard at dusk</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="bees" data-s="bee" data-n="Bees"><span class="pic ph" data-photo="bees"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M5.43 13.3609C5.15 13.3609 4.93 13.1409 4.93 12.8609V12.0009C4.93 11.2909 4.53 10.6509 3.89 10.3309L3.22 9.95086C2.97 9.83086 2.87 9.53086 2.99 9.28086C3.11 9.03086 3.41 8.93086 3.66 9.05086L4.34 9.43086C5.32 9.92086 5.93 10.9009 5.93 12.0009V12.8609C5.93 13.1409 5.71 13.3609 5.43 13.3609Z" fill="#212121"/>
+<path d="M24.3 27.001H22.83C21.81 27.001 20.99 26.171 20.99 25.161V21.801C20.99 21.391 21.33 21.051 21.74 21.051C22.15 21.051 22.49 21.391 22.49 21.801V25.151C22.49 25.341 22.64 25.491 22.83 25.491H24.3C24.71 25.491 25.05 25.831 25.05 26.241C25.05 26.651 24.71 27.001 24.3 27.001Z" fill="#212121"/>
+<path d="M9.79999 28.981C9.60999 28.981 9.41999 28.911 9.26999 28.761C8.97999 28.471 8.97999 27.991 9.26999 27.701L9.91999 27.051C10.28 26.691 10.48 26.201 10.48 25.691V23.801C10.48 23.391 10.82 23.051 11.23 23.051C11.64 23.051 11.98 23.391 11.98 23.801V25.691C11.98 26.601 11.62 27.461 10.98 28.111L10.33 28.761C10.18 28.911 9.98999 28.981 9.79999 28.981Z" fill="#212121"/>
+<path d="M18.64 28.761C18.79 28.911 18.98 28.981 19.17 28.981C19.36 28.981 19.55 28.911 19.7 28.761C19.99 28.471 19.99 27.991 19.7 27.701L19.05 27.051C18.69 26.691 18.49 26.201 18.49 25.691V23.801C18.49 23.391 18.15 23.051 17.74 23.051C17.33 23.051 16.99 23.391 16.99 23.801V25.691C16.99 26.601 17.34 27.461 17.99 28.111L18.64 28.761Z" fill="#212121"/>
+<path d="M28 16.3608L29.78 16.7408C30.07 16.8008 30.07 17.2108 29.78 17.2808L28 17.6608L27 17L28 16.3608Z" fill="#212121"/>
+<path d="M17 25.001H19.11C19.7574 25.001 20.3925 24.9115 21 24.7411L23.5 17L21 9.28089C20.3925 9.11047 19.7574 9.021 19.11 9.021H17L15 17L17 25.001Z" fill="#FFB02E"/>
+<path d="M12 9.14654C10.0597 9.49848 8.36278 10.5504 7.18115 12.0314L7.5 13.5V20.5L7.19434 22.0071C8.37538 23.4794 10.0669 24.5248 12 24.8755L14.5 17L12 9.14654Z" fill="#FFB02E"/>
+<path d="M24.5 17L26 13.6231L28 16.3775V17.6445L26 20.3989L24.5 17Z" fill="#FFB02E"/>
+<path d="M16.98 9.021H13.21C12.79 9.031 12.38 9.081 11.98 9.151V24.871C12.38 24.941 12.79 24.991 13.21 25.001H16.98V9.021Z" fill="#533566"/>
+<path d="M8.37 13.381C8.37 12.631 7.77 12.031 7.03 12.021H6.95C4.21 12.021 2 14.261 2 17.021C2 19.781 4.22 22.021 6.95 22.021H7.03C7.78 22.001 8.37 21.401 8.37 20.651V13.381Z" fill="#533566"/>
+<path d="M25.04 12.301L25.98 13.601V20.401L25.04 21.701C24.1 23.201 22.64 24.271 20.98 24.731V9.271C22.65 9.741 24.1 10.801 25.04 12.301Z" fill="#533566"/>
+<path d="M14.94 4.74094C15.78 3.66094 17.09 2.97094 18.57 3.00094C20.96 3.04094 22.92 4.99094 22.98 7.38094C23.04 9.91094 21.01 11.9809 18.49 11.9809H10.9C10.35 11.9809 10.04 11.3509 10.36 10.9109L14.86 4.85094C14.88 4.82094 14.9 4.80094 14.92 4.77094L14.94 4.74094Z" fill="#AEDDFF"/>
+<path d="M5.44 18.001C5.99229 18.001 6.44 17.5533 6.44 17.001C6.44 16.4487 5.99229 16.001 5.44 16.001C4.88772 16.001 4.44 16.4487 4.44 17.001C4.44 17.5533 4.88772 18.001 5.44 18.001Z" fill="#212121"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Bees</b><span class="sub">A swarm, or a hive in a wall or tree</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="wasps" data-s="bee" data-n="Wasps or hornets"><span class="pic ph" data-photo="wasps"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M5.43 13.3609C5.15 13.3609 4.93 13.1409 4.93 12.8609V12.0009C4.93 11.2909 4.53 10.6509 3.89 10.3309L3.22 9.95086C2.97 9.83086 2.87 9.53086 2.99 9.28086C3.11 9.03086 3.41 8.93086 3.66 9.05086L4.34 9.43086C5.32 9.92086 5.93 10.9009 5.93 12.0009V12.8609C5.93 13.1409 5.71 13.3609 5.43 13.3609Z" fill="#212121"/>
+<path d="M24.3 27.001H22.83C21.81 27.001 20.99 26.171 20.99 25.161V21.801C20.99 21.391 21.33 21.051 21.74 21.051C22.15 21.051 22.49 21.391 22.49 21.801V25.151C22.49 25.341 22.64 25.491 22.83 25.491H24.3C24.71 25.491 25.05 25.831 25.05 26.241C25.05 26.651 24.71 27.001 24.3 27.001Z" fill="#212121"/>
+<path d="M9.79999 28.981C9.60999 28.981 9.41999 28.911 9.26999 28.761C8.97999 28.471 8.97999 27.991 9.26999 27.701L9.91999 27.051C10.28 26.691 10.48 26.201 10.48 25.691V23.801C10.48 23.391 10.82 23.051 11.23 23.051C11.64 23.051 11.98 23.391 11.98 23.801V25.691C11.98 26.601 11.62 27.461 10.98 28.111L10.33 28.761C10.18 28.911 9.98999 28.981 9.79999 28.981Z" fill="#212121"/>
+<path d="M18.64 28.761C18.79 28.911 18.98 28.981 19.17 28.981C19.36 28.981 19.55 28.911 19.7 28.761C19.99 28.471 19.99 27.991 19.7 27.701L19.05 27.051C18.69 26.691 18.49 26.201 18.49 25.691V23.801C18.49 23.391 18.15 23.051 17.74 23.051C17.33 23.051 16.99 23.391 16.99 23.801V25.691C16.99 26.601 17.34 27.461 17.99 28.111L18.64 28.761Z" fill="#212121"/>
+<path d="M28 16.3608L29.78 16.7408C30.07 16.8008 30.07 17.2108 29.78 17.2808L28 17.6608L27 17L28 16.3608Z" fill="#212121"/>
+<path d="M17 25.001H19.11C19.7574 25.001 20.3925 24.9115 21 24.7411L23.5 17L21 9.28089C20.3925 9.11047 19.7574 9.021 19.11 9.021H17L15 17L17 25.001Z" fill="#FFB02E"/>
+<path d="M12 9.14654C10.0597 9.49848 8.36278 10.5504 7.18115 12.0314L7.5 13.5V20.5L7.19434 22.0071C8.37538 23.4794 10.0669 24.5248 12 24.8755L14.5 17L12 9.14654Z" fill="#FFB02E"/>
+<path d="M24.5 17L26 13.6231L28 16.3775V17.6445L26 20.3989L24.5 17Z" fill="#FFB02E"/>
+<path d="M16.98 9.021H13.21C12.79 9.031 12.38 9.081 11.98 9.151V24.871C12.38 24.941 12.79 24.991 13.21 25.001H16.98V9.021Z" fill="#533566"/>
+<path d="M8.37 13.381C8.37 12.631 7.77 12.031 7.03 12.021H6.95C4.21 12.021 2 14.261 2 17.021C2 19.781 4.22 22.021 6.95 22.021H7.03C7.78 22.001 8.37 21.401 8.37 20.651V13.381Z" fill="#533566"/>
+<path d="M25.04 12.301L25.98 13.601V20.401L25.04 21.701C24.1 23.201 22.64 24.271 20.98 24.731V9.271C22.65 9.741 24.1 10.801 25.04 12.301Z" fill="#533566"/>
+<path d="M14.94 4.74094C15.78 3.66094 17.09 2.97094 18.57 3.00094C20.96 3.04094 22.92 4.99094 22.98 7.38094C23.04 9.91094 21.01 11.9809 18.49 11.9809H10.9C10.35 11.9809 10.04 11.3509 10.36 10.9109L14.86 4.85094C14.88 4.82094 14.9 4.80094 14.92 4.77094L14.94 4.74094Z" fill="#AEDDFF"/>
+<path d="M5.44 18.001C5.99229 18.001 6.44 17.5533 6.44 17.001C6.44 16.4487 5.99229 16.001 5.44 16.001C4.88772 16.001 4.44 16.4487 4.44 17.001C4.44 17.5533 4.88772 18.001 5.44 18.001Z" fill="#212121"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Wasps or hornets</b><span class="sub">Buzzing around the eaves or a door</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="nest" data-s="bee" data-n="A nest"><span class="pic ph" data-photo="nest"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M21.1656 26.5709V25.9922L18.4291 25.9922C16.536 25.9922 15 27.5282 15 29.4213V29.6152C15 29.8276 15.1724 30 15.3848 30H17.7365C19.6296 30 21.1656 28.464 21.1656 26.5709Z" fill="#00D26A"/>
+<path d="M2 19.0898L30 7.89453V12.8945L14.5052 18.9727H30V24.0898H22.5707C22.4172 24.0898 22.3628 24.293 22.4957 24.3697L24.2227 25.3668C25.5324 26.123 24.9959 28.125 23.4837 28.125C23.2242 28.125 22.9693 28.0567 22.7446 27.927L17.2588 24.7597C16.4987 24.3209 15.6365 24.0898 14.7588 24.0898H2V19.0898Z" fill="#7D4533"/>
+<rect x="8.14288" y="5.81055" width="15.7142" height="9.70895" rx="4.85447" fill="#B97028"/>
+<path d="M12.8572 15.5195H19.1429C21.3841 15.5195 23.2601 13.9089 23.7389 11.7504C23.3373 10.1939 21.9594 9.04688 20.3214 9.04688L16.5312 11.3749L11.6786 9.04688C10.0406 9.04688 8.66275 10.1939 8.26117 11.7504C8.73992 13.9089 10.6159 15.5195 12.8572 15.5195Z" fill="#7D4533"/>
+<path d="M15.9342 7.00977C15.0797 7.00977 14.2785 7.43534 13.7997 8.14019L13.7565 8.20336C12.8023 9.60973 12.3701 11.3054 12.533 12.9943L12.5596 13.2603C12.7258 14.9925 14.182 16.3124 15.9209 16.3124C17.6664 16.3124 19.1226 14.9859 19.2822 13.247L19.3122 12.9378C19.4717 11.2355 19.0262 9.52994 18.0554 8.12356C17.5733 7.42869 16.782 7.00977 15.9342 7.00977Z" fill="#00A6ED"/>
+<path d="M9.12611 10.0699C9.38084 9.33783 9.98468 8.77525 10.7355 8.57408C11.4804 8.37448 12.2743 8.55627 12.8615 9.05332C14.0456 10.0605 14.8387 11.4542 15.0992 12.9875L15.1457 13.2662C15.4149 14.8317 14.4477 16.3401 12.914 16.7511C11.3861 17.1605 9.79581 16.3436 9.24192 14.8607L9.15593 14.6332C8.61514 13.1876 8.5957 11.5959 9.10301 10.1356L9.12611 10.0699Z" fill="#26C9FC"/>
+<path d="M19.1899 9.07061C19.7765 8.564 20.5808 8.37872 21.3315 8.57989C22.0765 8.7795 22.6731 9.33388 22.9331 10.0579C23.455 11.5222 23.4449 13.1258 22.9039 14.5839L22.8048 14.8486C22.2552 16.3388 20.6634 17.1616 19.1297 16.7506C17.6018 16.3412 16.633 14.8386 16.8948 13.2775L16.934 13.0375C17.1885 11.5151 17.9675 10.127 19.1371 9.11594L19.1899 9.07061Z" fill="#26C9FC"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M21.7532 2.84086C21.5932 3.0659 21.6459 3.37807 21.8709 3.53811C22.7372 4.15422 23.7215 5.42572 24.5162 7.0925C22.7912 5.15108 19.5951 2.99219 14.3437 2.99219C14.0676 2.99219 13.8437 3.21605 13.8437 3.49219C13.8437 3.76833 14.0676 3.99219 14.3437 3.99219C16.7662 3.99219 18.7068 4.47743 20.2388 5.17859C19.6789 5.06248 19.0989 5.00146 18.5047 5.00146H13.4954C11.3849 5.00146 9.45408 5.77109 7.9684 7.04501C8.63358 6.14159 9.38725 5.43775 10.0984 4.93054C10.3232 4.7702 10.3755 4.45796 10.2151 4.23314C10.0548 4.00832 9.74252 3.95606 9.5177 4.11641C7.40358 5.62429 4.98663 8.67192 4.98663 13.2862C4.98663 13.3267 4.99146 13.3661 5.00056 13.4039C5.00023 13.4348 5.00006 13.4658 5.00006 13.4968C5.00006 18.1886 8.80356 21.9921 13.4954 21.9921H18.5047C23.1965 21.9921 27 18.1886 27 13.4968C27 13.3754 26.9975 13.2546 26.9924 13.1344C26.9544 10.9175 26.3656 8.7349 25.538 6.91782C24.6875 5.0505 23.5576 3.51061 22.4505 2.7232C22.2254 2.56315 21.9133 2.61583 21.7532 2.84086ZM12.9974 5.81055C10.3163 5.81055 8.14288 7.98398 8.14288 10.665C8.14288 13.3461 10.3163 15.5195 12.9974 15.5195H14.5835C16.6844 15.3281 18.9607 14.6838 20.795 12.6726C20.9811 12.4686 21.2973 12.454 21.5014 12.6401C21.7054 12.8262 21.7199 13.1424 21.5338 13.3465C20.6243 14.3437 19.6199 15.0376 18.589 15.5195H19.0027C21.6837 15.5195 23.8571 13.3461 23.8571 10.665C23.8571 7.98398 21.6837 5.81055 19.0026 5.81055H12.9974Z" fill="#F3AD61"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>A nest</b><span class="sub">Under the eaves, in a shed or in a bush</span></button></li>
+      </ul>
+    </div>
+    <div class="bn" id="b-lawn" style="--n:3" aria-labelledby="h-lawn">
+      <div class="bh"><h2 id="h-lawn">Lawn and yard</h2><p>Trouble you can see from the driveway.</p></div>
+      <ul class="strip">
+        <li><button type="button" class="card" aria-pressed="false" data-id="fire-ants" data-s="lawn" data-n="Fire ant mounds"><span class="pic ph" data-photo="fire-ants"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M2.01001 2.43994C2.01001 2.1638 2.23387 1.93994 2.51001 1.93994C6.16615 1.93994 9.12001 4.8938 9.12001 8.54994C9.12001 8.82608 8.89615 9.04994 8.62001 9.04994C8.34387 9.04994 8.12001 8.82608 8.12001 8.54994C8.12001 5.44608 5.61387 2.93994 2.51001 2.93994C2.23387 2.93994 2.01001 2.71608 2.01001 2.43994Z" fill="#533566"/>
+<path d="M16.8307 15.9566C17.0554 15.796 17.1074 15.4837 16.9468 15.2591C16.7862 15.0344 16.4739 14.9825 16.2493 15.143L15.7141 15.5255C15.6744 15.5154 15.6328 15.51 15.59 15.51C15.3272 15.51 15.1117 15.7128 15.0915 15.9705L9.63628 19.8693C8.64813 19.0569 7.33505 18.6673 6.05126 18.6673C4.62519 18.6673 3.16467 19.148 2.15646 20.1563C1.96119 20.3515 1.96119 20.6681 2.15646 20.8634C2.35172 21.0586 2.6683 21.0586 2.86356 20.8634C3.64535 20.0816 4.82983 19.6673 6.05126 19.6673C7.27259 19.6673 8.46028 20.0815 9.24744 20.8643C9.42042 21.0364 9.69227 21.0584 9.89074 20.9166L14.3964 17.6964L7.186 29.2348C7.03966 29.469 7.11087 29.7774 7.34504 29.9238C7.57922 30.0701 7.88769 29.9989 8.03403 29.7647L15.09 18.4735V29.5C15.09 29.7762 15.3139 30 15.59 30C15.8661 30 16.09 29.7762 16.09 29.5V16.8733L16.464 16.2747C16.4816 16.2467 16.496 16.2175 16.5074 16.1877L16.8307 15.9566Z" fill="#533566"/>
+<path d="M13.0201 16.0369C12.0207 16.8332 10.4005 17 8.57001 17C5.53001 17 3.07001 16.54 3.07001 13.5C3.07001 10.46 5.53001 8 8.57001 8C11.61 8 14.07 10.46 14.07 13.5C14.07 13.5766 14.0684 13.6516 14.0654 13.725C14.5948 13.267 15.2851 12.99 16.04 12.99C17.7079 12.99 19.06 14.3421 19.06 16.01C19.06 16.1999 19.0425 16.3857 19.009 16.5659C19.6435 15.5478 20.7032 14.9399 22.47 14.9399C26.63 14.9399 30 18.3099 30 22.4699C30 26.6299 26.63 29.9999 22.47 29.9999C18.31 29.9999 18.07 26.6299 18.07 22.4699C18.07 20.6976 18.1136 19.0687 18.4853 17.7827C17.9364 18.5385 17.0456 19.03 16.04 19.03C14.3811 19.03 13.0346 17.6924 13.0201 16.0369Z" fill="#635994"/>
+<path d="M6.56 10.52C6.97 10.52 7.31 10.85 7.31 11.27V12.15C7.31 12.56 6.98 12.9 6.56 12.9C6.15 12.9 5.81 12.57 5.81 12.15V11.27C5.82 10.86 6.15 10.52 6.56 10.52Z" fill="#533566"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Fire ant mounds</b><span class="sub">They keep popping up after it rains</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="dead-patches" data-s="lawn" data-n="Brown or dead patches"><span class="pic ph" data-photo="dead-patches"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M27.9105 8.01001C20.7805 8.01001 15.0005 13.79 14.9405 20.67L15.0005 29.24C15.0005 29.67 15.3705 30.01 15.7905 29.98C23.7105 29.57 30.0005 23.03 30.0005 15.01V8.01001H27.9105Z" fill="#F8312F"/>
+<path d="M19.0605 24.92C18.9105 24.92 18.7605 24.87 18.6305 24.78C18.2905 24.54 18.2105 24.07 18.4505 23.73L27.8705 10.52C28.2905 9.93001 28.5105 9.23001 28.5105 8.51001L28.5005 4.76001C28.5005 4.35001 28.8405 4.01001 29.2505 4.01001C29.6605 4.01001 30.0005 4.34001 30.0005 4.76001L30.0205 8.51001C30.0205 9.55001 29.7005 10.55 29.1005 11.4L19.6805 24.61C19.5305 24.81 19.3005 24.92 19.0605 24.92Z" fill="#CA0B4A"/>
+<path d="M14.5205 2.01C9.96047 2.05 6.13047 5.9 6.13047 10.62V12H10.7605C16.0705 12 20.4105 7.76 20.6805 2.53C20.7005 2.24 20.4705 2 20.1905 2L14.5205 2.01Z" fill="#E19747"/>
+<path d="M6.24047 17.02C9.37047 17.04 12.0005 19.69 12.0005 22.93V24.01H8.82047C5.17047 24.01 2.19047 20.97 2.00047 17.37C1.99047 17.18 2.14047 17.01 2.34047 17.01L6.24047 17.02Z" fill="#E19747"/>
+<path d="M17.2305 4.47004C17.2905 4.56004 17.3205 4.66004 17.3205 4.76004C17.3205 4.92004 17.2505 5.07004 17.1105 5.17004L8.37049 11.4C7.81049 11.8 7.15049 12.01 6.46049 12.01H4.50049C4.22049 12.01 4.00049 11.78 4.00049 11.51C4.00049 11.24 4.22049 11.02 4.50049 11.02H6.46049C6.94049 11.02 7.40049 10.87 7.79049 10.59L16.5405 4.35004C16.7605 4.19004 17.0705 4.25004 17.2305 4.47004Z" fill="#D3883E"/>
+<path d="M11.8605 23.01H12.4905C12.7505 23.01 12.9805 23.21 13.0005 23.47C13.0105 23.76 12.7905 24 12.5005 24H11.8605C11.1705 24 10.5105 23.79 9.95049 23.39L5.69049 20.35C5.47049 20.19 5.42049 19.88 5.58049 19.66C5.59049 19.66 5.59049 19.65 5.59049 19.65C5.75049 19.43 6.05049 19.38 6.27049 19.54L10.5305 22.58C10.9205 22.86 11.3805 23.01 11.8605 23.01Z" fill="#D3883E"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Brown or dead patches</b><span class="sub">Spreading spots in the grass</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="fleas" data-s="lawn" data-n="Fleas or ticks"><span class="pic ph" data-photo="fleas"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M3.75 16C3.34 16 3 15.66 3 15.25V15.02C3 14.56 3.37 14.2 3.82 14.2H4.5V15.25C4.5 15.66 4.16 16 3.75 16Z" fill="#F8312F"/>
+<path d="M15.54 21H12.54L14 29.74C14.03 29.89 14.16 30 14.31 30H16.75C16.9 30 17.02 29.86 17 29.71L15.54 21Z" fill="#D3883E"/>
+<path d="M19.95 21H22.95L20.98 29.7597C20.95 29.8999 20.83 30 20.68 30H18.24C18.08 30 17.96 29.8598 18 29.6997L19.95 21Z" fill="#D3883E"/>
+<path d="M19.05 9.72005C19.44 7.01005 21.79 4.94005 24.62 5.00005C27.53 5.06005 29.92 7.43005 30 10.3401C30.0652 12.5738 28.7946 14.5182 26.9279 15.4372C26.9752 15.6906 27 15.9522 27 16.22V21.5C27 21.61 27.06 21.71 27.14 21.76L28.31 22.54C28.74 22.83 29 23.32 29.01 23.84V29.69C29.01 29.86 28.87 30 28.7 30H26.32C26.15 30 26.01 29.86 26.01 29.69V26.21C26.01 26.08 25.93 25.97 25.81 25.92L23.36 24.94C21.95 24.38 21.03 23.03 21 21.52L16.84 21L12 22V23.17C12 24.74 10.74 26 9.17 26H8V26.38C8 26.72 7.72 27 7.38 27H5.63C5.28 27 5 26.72 5 26.38V25.71C5 24.21 6.21 23 7.7 23H9V21.97C7.72 20.71 7 18.99 7 17.19V15.31C7 15.14 6.86 15 6.69 15H5C3.34 15 2 13.66 2 12V11.76C2 11.34 2.34 11 2.76 11H4.27C4.7 11 5.08 10.71 5.18 10.29L5.27 9.93C5.7 8.21 7.25 7 9.02 7H10.96C11.54 7 12.07 7.36 12.28 7.9L13.53 11.02C13.5509 11.0715 13.5731 11.1294 13.5971 11.192C13.848 11.8473 14.2983 13.0234 15.64 12.85L22.46 12.01C23.9265 11.8963 25.264 12.5457 26.1015 13.613C27.2804 13.0043 28.0721 11.7456 28 10.3101C27.9 8.52005 26.45 7.08005 24.67 7.00005C23.24 6.93005 21.99 7.72005 21.39 8.90005C21.04 9.58005 20.32 10.0001 19.56 10.0001H19.3C19.15 10.0001 19.03 9.87005 19.05 9.72005Z" fill="#F3AD61"/>
+<path d="M12 22V20.01L19.47 20C20.32 20 21 20.6866 21 21.5224C20.35 21.8308 19.61 22 18.84 22H12Z" fill="#FFDEA7"/>
+<path d="M7 11.34C7 11.61 7.22 11.84 7.5 11.84C7.78 11.84 8 11.61 8 11.34V10.77C8 10.49 7.78 10.27 7.5 10.27C7.22 10.27 7 10.49 7 10.77V11.34Z" fill="#212121"/>
+<path d="M2.75 12.5H3.25C3.66 12.5 4 12.16 4 11.75C4 11.34 3.66 11 3.25 11H2.75C2.34 11 2 11.34 2 11.75C2 12.16 2.34 12.5 2.75 12.5Z" fill="#212121"/>
+<path d="M9 7H12.56C13.29 7 13.83 7.69 13.65 8.4L13.05 10.79C12.88 11.5 12.24 12 11.5 12C10.77 12 10.13 11.5 9.95 10.79L9 7Z" fill="#D3883E"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Fleas or ticks</b><span class="sub">On the pets or out in the yard</span></button></li>
+      </ul>
+    </div>
+    <div class="bn" id="b-other" style="--n:3" aria-labelledby="h-other">
+      <div class="bh"><h2 id="h-other">Not seeing anything?</h2><p>Good. Here's how to keep it that way, or get the paperwork done.</p></div>
+      <ul class="strip">
+        <li><button type="button" class="card" aria-pressed="false" data-id="prevent" data-s="prevent" data-n="Nothing, and I want to keep it that way"><span class="pic ph" data-photo="prevent"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M12.0955 2.00006C11.3976 1.98479 10.7193 2.23248 10.1955 2.69402C9.35852 3.44402 9.47151 4.16102 8.72451 5.21502C8.51573 5.55185 8.24017 5.84237 7.91475 6.06854C7.58934 6.29471 7.22102 6.4518 6.83254 6.53008L6.80355 6.53704C6.2786 6.68227 5.81167 6.98694 5.46737 7.40899C5.12307 7.83104 4.91839 8.34958 4.88155 8.893C4.23255 13.982 5.98151 21.8931 10.2035 26.2241C11.3554 27.3166 12.611 28.2941 13.9525 29.143C15.3322 29.6195 16.8318 29.6195 18.2115 29.143C19.5677 28.3047 20.8315 27.3252 21.9816 26.221C26.0686 22.029 27.9655 14.0831 27.3035 8.89007C27.272 8.33987 27.0659 7.81407 26.715 7.38909C26.3641 6.96412 25.8869 6.6621 25.3526 6.52703C24.9641 6.44875 24.5957 6.29166 24.2703 6.06549C23.9449 5.83931 23.6694 5.54892 23.4606 5.21209C22.7846 4.25809 22.7935 3.4121 21.9895 2.6911C21.4657 2.22955 20.7875 1.98174 20.0895 1.997L12.0955 2.00006Z" fill="#E6E6E6"/>
+<path d="M20.0089 3.5H16L12.7858 15.9188L16 28.5C18 28.5 18 28 20 26.5C20 26.5 26.5 22 26 9.5C26 9.5 26.0024 8.25 25 8C22.5 7.5 21.5 4.5 21.5 4.5C21.368 4.16593 21 3.5 20.0089 3.5Z" fill="#AEDDFF"/>
+<path d="M12.0186 3.5H16.0275V28.5C14.0275 28.5 14.0275 28 12.0275 26.5C12.0275 26.5 5.52747 22 6.02747 9.5C6.02747 9.5 6.02505 8.25 7.02747 8C9.52747 7.5 10.5275 4.5 10.5275 4.5C10.6594 4.16593 11.0275 3.5 12.0186 3.5Z" fill="#00A6ED"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>Nothing, and I want to keep it that way</b><span class="sub">Regular treatments that stop pests before they get in</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="wdi" data-s="wdi" data-n="I'm buying or selling a house"><span class="pic ph" data-photo="wdi"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M10 24H8V28H10V24Z" fill="#7D4533"/>
+<path d="M15.0562 18.6646C15.392 18.5404 15.6261 18.3851 15.6973 18.1884C15.8195 17.8571 15.8907 17.4948 15.8907 17.1118V16.4803C15.8907 14.793 14.5576 13.4265 12.909 13.3954C12.909 11.5217 11.4131 10 9.57119 10C7.72927 10 6.23335 11.5217 6.23335 13.3954H6.15194C4.48302 13.3954 3.1194 14.7723 3.1194 16.4803V17.1118C3.1194 17.7433 3.31275 18.3333 3.62821 18.8302C2.66146 19.3996 2 20.4658 2 21.6977C2 23.5197 3.45521 25 5.24625 25H13.7537C15.5447 25 16.9999 23.5197 16.9999 21.6977C17.0101 20.3416 16.2062 19.1718 15.0562 18.6646Z" fill="#00D26A"/>
+<path d="M9 28H27V15.4973L18.065 7L13 11.2832V7.41636C13 7.17844 12.82 7 12.6 7H10.41C10.18 7 10 7.18835 10 7.41636V13.8202L9 14.6659V28Z" fill="#F3C07B"/>
+<path d="M17.9525 28H12.064C12.0274 28 12 27.9699 12 27.9299V19.1222C12 18.501 12.4572 18 13.0241 18H16.9741C17.541 18 17.9982 18.501 17.9982 19.1222V27.9299C18.0073 27.9699 17.9799 28 17.9525 28Z" fill="#8C5543"/>
+<path d="M16.5 24C16.7761 24 17 23.7761 17 23.5C17 23.2239 16.7761 23 16.5 23C16.2239 23 16 23.2239 16 23.5C16 23.7761 16.2239 24 16.5 24Z" fill="#402A32"/>
+<path d="M18.1971 29H11.8029C11.3623 29 11 28.5488 11 28C11 27.4512 11.3623 27 11.8029 27H18.1971C18.6377 27 19 27.4512 19 28C19 28.5488 18.6377 29 18.1971 29Z" fill="#D3D3D3"/>
+<path d="M29.16 16.595L18.69 6.285C18.3 5.905 17.67 5.905 17.28 6.285L17.27 6.295L6.78005 16.625C6.39005 17.005 6.39005 17.635 6.78005 18.015C7.17005 18.395 7.80005 18.395 8.19005 18.015L17.98 8.365L27.75 17.985C28.14 18.365 28.77 18.365 29.16 17.985C29.55 17.595 29.55 16.975 29.16 16.595Z" fill="#F8312F"/>
+<path d="M30 30H2C2 28.9 2.9 28 4 28H28C29.1 28 30 28.89 30 30Z" fill="#00F397"/>
+<path d="M24.2843 23H20.7157C20.3226 23 20 22.6774 20 22.2843V18.7157C20 18.3226 20.3226 18 20.7157 18H24.2843C24.6774 18 25 18.3226 25 18.7157V22.2843C25 22.6774 24.6774 23 24.2843 23Z" fill="#83CBFF"/>
+<path d="M26.32 30C27.04 29.6187 27.58 28.9666 27.83 28.194C27.94 27.8729 28 27.5318 28 27.1806C28 26.2977 27.64 25.495 27.05 24.913C26.47 24.3512 25.7 24 24.83 24C23.58 24 22.49 24.7425 21.97 25.806C21.87 26.0268 21.67 26.1873 21.44 26.2575C20.68 26.4983 20.12 27.1806 20.02 27.9933C20.01 28.0134 20.01 28.0334 20.02 28.0535C20 28.1137 20 28.1839 20 28.2542C20 28.9866 20.38 29.6187 20.95 29.99H26.32V30Z" fill="#00D26A"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>I'm buying or selling a house</b><span class="sub">A WDI report for the closing</span></button></li>
+        <li><button type="button" class="card" aria-pressed="false" data-id="business" data-s="commercial" data-n="It's for a business"><span class="pic ph" data-photo="business"><svg class="ic" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path d="M7.99 10.01H24.02C24.56 10.01 25 9.57 25.01 9.02V3.99C25.01 3.44 24.56 3 24.02 3H7.99C7.44 3 7 3.45 7 3.99V9.02C7 9.57 7.45 10.01 7.99 10.01Z" fill="#D3D3D3"/>
+<path d="M3 12.01H29V28.01H3V12.01Z" fill="#D3D3D3"/>
+<path d="M23 4.5V8.52C23 8.79 22.78 9.01 22.51 9.01H22.49C22.22 9.01 22 8.79 22 8.52V7.02H20V8.52C20 8.79 19.78 9.01 19.51 9.01H19.49C19.22 9.01 19 8.79 19 8.52V4.5C19 4.23 19.22 4.01 19.49 4.01H19.51C19.78 4.01 20 4.23 20 4.5V6.01H22V4.5C22 4.23 22.22 4.01 22.49 4.01H22.51C22.78 4.01 23 4.23 23 4.5ZM12.14 9.01C12.49 9.01 12.67 8.83 12.67 8.48C12.67 8.13 12.48 8 12.13 8H10.74L11.55 7.17C11.87 6.86 12.09 6.57 12.23 6.29C12.36 6.02 12.43 5.74 12.43 5.44C12.43 4.97 12.28 4.62 11.98 4.37C11.68 4.12 11.24 4 10.68 4C10.45 4 10.21 4.03 9.97998 4.08C9.74998 4.13 9.52998 4.22 9.30998 4.33C9.18998 4.39 9.09998 4.48 9.05998 4.58C9.00998 4.68 8.98998 4.72 9.00998 4.82C9.02998 4.92 9.06998 5.01 9.12998 5.09C9.18998 5.17 9.27998 5.22 9.37998 5.25C9.47998 5.28 9.59998 5.26 9.71998 5.2C9.85998 5.12 9.98998 5.07 10.12 5.04C10.25 5.01 10.37 4.99 10.48 4.99C10.93 4.99 11.17 5.23 11.17 5.58C11.17 5.72 11.13 5.86 11.05 6C10.97 6.14 10.84 6.31 10.66 6.5L9.41998 7.82C9.31998 7.92 9.24998 8.02 9.18998 8.12C9.12998 8.22 9.11998 8.3 9.11998 8.43C9.11998 8.62 9.16998 8.76 9.25998 8.85C9.34998 8.95 9.49998 8.99 9.69998 8.99H12.14V9.01ZM17.01 7.53C16.99 7.8 16.76 8 16.49 8H15.99V8.49C15.99 8.76 15.79 8.99 15.52 9.01C15.23 9.03 14.99 8.8 14.99 8.51V8H13.48C13.39 8 13.31 7.97 13.23 7.93C13.22 7.92 13.21 7.93 13.2 7.92C13.19 7.91 13.18 7.9 13.17 7.89C13.14 7.87 13.12 7.85 13.1 7.82C13.08 7.79 13.06 7.77 13.05 7.74C13.04 7.71 13.02 7.69 13.02 7.65C13.01 7.62 13 7.58 13 7.55C13 7.53 12.99 7.52 12.99 7.5C12.99 7.48 13 7.47 13 7.46C13 7.43 13.01 7.39 13.02 7.36C13.03 7.33 13.04 7.3 13.06 7.27C13.07 7.26 13.07 7.24 13.08 7.23L15.09 4.23C15.1 4.22 15.11 4.21 15.12 4.2C15.14 4.17 15.16 4.15 15.19 4.13C15.22 4.11 15.24 4.09 15.27 4.08C15.3 4.06 15.33 4.05 15.36 4.04C15.39 4.03 15.42 4.02 15.46 4.02C15.48 4.02 15.49 4.01 15.51 4.01C15.53 4.01 15.54 4.02 15.56 4.02C15.59 4.02 15.62 4.03 15.65 4.04C15.68 4.05 15.71 4.06 15.74 4.08C15.75 4.09 15.77 4.09 15.78 4.1C15.79 4.11 15.8 4.12 15.81 4.13C15.84 4.15 15.86 4.17 15.88 4.2C15.9 4.23 15.92 4.25 15.93 4.28C15.94 4.31 15.96 4.33 15.96 4.37C15.97 4.4 15.98 4.44 15.98 4.47C15.98 4.49 15.99 4.5 15.99 4.52V7.02H16.5C16.8 7 17.03 7.24 17.01 7.53ZM15 7V6.15L14.43 7H15Z" fill="#533566"/>
+<path d="M10 10.01H11V12.01H10V10.01ZM21 10.01H22V12.01H21V10.01Z" fill="#433B6B"/>
+<path d="M14 28.01H5V18.6C5 18.27 5.26 18.01 5.59 18.01H13.41C13.74 18.01 14 18.27 14 18.6V28.01Z" fill="#635994"/>
+<path d="M13 19.56V26.46C13 26.76 12.75 27.01 12.45 27.01H10.56C10.26 27.01 10.01 26.76 10.01 26.46V19.56C10.01 19.26 10.26 19.01 10.56 19.01H12.45C12.75 19.01 13 19.26 13 19.56Z" fill="#83CBFF"/>
+<path d="M9.00001 19.56V26.46C9.00001 26.76 8.75001 27.01 8.45001 27.01H6.56001C6.26001 27.01 6.01001 26.76 6.01001 26.46V19.56C6.01001 19.26 6.26001 19.01 6.56001 19.01H8.45001C8.75001 19.01 9.00001 19.26 9.00001 19.56Z" fill="#83CBFF"/>
+<path d="M17.49 24.01H25.52C25.78 24.01 26 23.79 26.01 23.52V20.49C26.01 20.22 25.79 20 25.52 20H17.49C17.22 20 17 20.22 17 20.49V23.52C17 23.79 17.22 24.01 17.49 24.01Z" fill="#83CBFF"/>
+<path d="M29.24 16.01H2.77C2.35 16.01 2 15.67 2 15.24V12.77C2 12.35 2.34 12 2.77 12H29.24C29.66 12 30.01 12.34 30.01 12.77V15.24C30 15.67 29.66 16.01 29.24 16.01Z" fill="#F8312F"/>
+</svg><span class="no" aria-hidden="true"><svg viewBox="0 0 100 75" preserveAspectRatio="none"><path d="M14 10L86 65M86 10L14 65"/></svg></span></span><b>It's for a business</b><span class="sub">Restaurants, offices, warehouses and rentals</span></button></li>
+      </ul>
+    </div>
     <p class="unsure">Not sure what it is? Call <a href="tel:4092092091">409-209-2091</a> and just describe it. A real person answers, Monday to Friday, 8 to 5.</p>
   </div>
 </section>
@@ -476,76 +704,115 @@ body.open .sheet{transform:none;visibility:visible;transition:transform .28s cub
   <button class="btn p" type="button" data-req>Request service</button>
 </div>
 
+<div class="tray" id="tray" hidden>
+  <p class="tc" role="status" aria-live="polite"><b id="t-n">0</b><span id="t-l"></span></p>
+  <button class="btn p" type="button" id="t-go">Get my estimate</button>
+</div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="r-t" aria-hidden="true">
   <button class="x" type="button" id="r-x" aria-label="Close">✕</button>
-  <div class="ill" id="r-ill" aria-hidden="true"></div>
-  <p class="kick" id="r-k"></p>
-  <h2 id="r-t" tabindex="-1"></h2>
-  <p class="what" id="r-w"></p>
-  <h3>What we do</h3>
-  <p class="do" id="r-d"></p>
-  <p class="perk" id="r-p"></p>
+  <p class="kick">Your list</p>
+  <h2 id="r-t" tabindex="-1">Here's what you picked</h2>
+  <ul class="picks" id="r-picks"></ul>
+  <h3>What we'll look at</h3>
+  <div id="r-svcs"></div>
   <h3>What happens next</h3>
   <ol class="steps">
-    <li>Send a quick request, or call us.</li>
+    <li>Send your list with the request form, or call us.</li>
     <li>We get back to you to set a time.</li>
     <li>We take a look, walk you through what we found, and give you a price before any work starts.</li>
   </ol>
   <div class="acts">
-    <button class="btn p" type="button" data-req>Request service</button>
+    <button class="btn p" type="button" id="r-send">Send my request</button>
     <a class="btn" href="tel:4092092091"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>Call 409-209-2091</a>
   </div>
   <p class="note" id="r-n" hidden></p>
-  <a class="read" id="r-r" href="/"></a>
-  <button class="back" type="button" id="r-b">That's not it, go back</button>
+  <button class="back" type="button" id="r-b">Keep picking</button>
 </div>
 
 <script>
 {
 const S={
-  termite:{t:'Termites',w:'Southeast Texas has some of the highest subterranean termite pressure in the country, and mud tubes and shed wings are the two signs people notice first.',d:'A careful inspection, then an in-ground baiting system, a liquid barrier, or both.',p:'Termite inspections are free.',r:'termite control'},
-  pest:{t:'Everyday household pests',w:'Roaches, ants and spiders love Gulf Coast humidity, and they move indoors looking for water and food.',d:'Quarterly or monthly treatments, inside and out.',p:'If they come back between visits, so do we, free.',r:'general pest control'},
-  rodent:{t:'Rats or mice',w:'Roof rats and Norway rats are a growing problem across Southeast Texas, and they usually show up first as sounds at night.',d:'An inspection, then baiting, trapping and closing up the ways they get in.',p:'Free quotes, no long-term contracts.',r:'rodent control'},
-  mosquito:{t:'Mosquitoes',w:'Mosquito season here runs almost all year, and it peaks from April through October.',d:'Barrier spray around your yard plus In2Care mosquito stations, usually monthly in peak season.',p:'Each barrier spray keeps working for 21 to 30 days.',r:'mosquito control'},
-  bee:{t:'Bees or wasps',w:'A nest near a door, an eave or a play area is worth handling before someone gets stung. Keep kids and pets clear of it until we get there.',d:'Safe removal of the nest from eaves, attics, sheds and other structures.',p:'Quick response across the Golden Triangle.',r:'bee and wasp removal'},
-  lawn:{t:'Fire ants and lawn pests',w:'Mounds that keep popping up, or brown patches that spread, usually point to fire ants or chinch bugs.',d:'Targeted yard treatments for fire ants, chinch bugs, fleas and ticks.',p:'Free quotes, no long-term contracts.',r:'lawn pest treatments'},
-  wdi:{t:'A WDI inspection',w:'Most lenders, including FHA, VA and conventional loans, want a Wood-Destroying Insect report before closing.',d:'An official WDI report for buyers, sellers and agents, with treatment and clearance letters when needed.',p:'Same-day and next-day inspections.',r:'WDI inspections'},
-  commercial:{t:'Commercial pest control',w:'Restaurants, warehouses, offices and multi-unit properties each need a plan built around how the place runs.',d:'A custom program with the compliance paperwork to go with it.',p:'Licensed and insured for commercial work.',r:'commercial pest control'}
+  termite:{t:'Termites',w:'Southeast Texas has some of the highest subterranean termite pressure in the country, and mud tubes and shed wings are the two signs people notice first.',d:'A careful inspection, then an in-ground baiting system, a liquid barrier, or both.',p:'Termite inspections are free.',r:'termite control',u:'/termite-control/'},
+  pest:{t:'Everyday household pests',w:'Roaches, ants and spiders love Gulf Coast humidity, and they move indoors looking for water and food.',d:'Quarterly or monthly treatments, inside and out.',p:'If they come back between visits, so do we, free.',r:'general pest control',u:'/pest-control/'},
+  rodent:{t:'Rats or mice',w:'Roof rats and Norway rats are a growing problem across Southeast Texas, and they usually show up first as sounds at night.',d:'An inspection, then baiting, trapping and closing up the ways they get in.',p:'Free quotes, no long-term contracts.',r:'rodent control',u:'/rodent-control/'},
+  mosquito:{t:'Mosquitoes',w:'Mosquito season here runs almost all year, and it peaks from April through October.',d:'Barrier spray around your yard plus In2Care mosquito stations, usually monthly in peak season.',p:'Each barrier spray keeps working for 21 to 30 days.',r:'mosquito control',u:'/mosquito-control/'},
+  bee:{t:'Bees or wasps',w:'A nest near a door, an eave or a play area is worth handling before someone gets stung. Keep kids and pets clear of it until we get there.',d:'Safe removal of the nest from eaves, attics, sheds and other structures.',p:'Quick response across the Golden Triangle.',r:'bee and wasp removal',u:'/bee-wasp-removal/'},
+  lawn:{t:'Fire ants and lawn pests',w:'Mounds that keep popping up, or brown patches that spread, usually point to fire ants or chinch bugs.',d:'Targeted yard treatments for fire ants, chinch bugs, fleas and ticks.',p:'Free quotes, no long-term contracts.',r:'lawn pest treatments',u:'/lawn-pest-treatments/'},
+  wdi:{t:'A WDI inspection',w:'Most lenders, including FHA, VA and conventional loans, want a Wood-Destroying Insect report before closing.',d:'An official WDI report for buyers, sellers and agents, with treatment and clearance letters when needed.',p:'Same-day and next-day inspections.',r:'WDI inspections',u:'/wdi-inspections/'},
+  commercial:{t:'Commercial pest control',w:'Restaurants, warehouses, offices and multi-unit properties each need a plan built around how the place runs.',d:'A custom program with the compliance paperwork to go with it.',p:'Licensed and insured for commercial work.',r:'commercial pest control',u:'/commercial-pest-control/'},
+  prevent:{t:'Keeping pests out',w:'Regular treatments around the outside of your home stop most pests before they get in.',d:'Quarterly treatments inside and out, plus a free termite inspection if you want one.',p:'If they come back between visits, so do we, free.',r:'general pest control',u:'/pest-control/'}
 };
 const $=id=>document.getElementById(id);
-const sheet=$('sheet'),scrim=$('scrim'),note=$('r-n');
-let last=null,cur='';
-const bg=on=>document.querySelectorAll('header,main,footer,.bar').forEach(el=>{el.inert=on});
-function open(a){
-  const s=a.dataset.s,x=S[s];cur=s;last=a;
-  const pic=a.querySelector('.pic');$('r-ill').innerHTML=pic?pic.outerHTML:'';
-  $('r-k').textContent=a.dataset.k+'…';
-  $('r-t').textContent=x.t;
-  $('r-w').textContent=x.w;
-  $('r-d').textContent=x.d;
-  $('r-p').textContent=x.p;
-  const r=$('r-r');r.href=a.getAttribute('href');r.textContent='Read more about '+x.r+' →';
-  note.hidden=true;
+const sheet=$('sheet'),scrim=$('scrim'),note=$('r-n'),tray=$('tray');
+const cards=[...document.querySelectorAll('.card')];
+const picked=new Set();
+let last=null;
+const bg=on=>document.querySelectorAll('header,main,footer,.bar,.tray').forEach(el=>{el.inert=on});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function splat(card,e){
+  if(calm)return;
+  const r=card.getBoundingClientRect(),s=document.createElement('span');
+  s.className='splat';
+  const x=e.clientX||r.left+r.width/2,y=e.clientY||r.top+r.height/2;
+  s.style.left=(x-r.left)+'px';s.style.top=(y-r.top)+'px';
+  card.appendChild(s);setTimeout(()=>s.remove(),520);
+}
+function names(){return cards.filter(c=>picked.has(c.dataset.id)).map(c=>c.dataset.n);}
+function sync(){
+  cards.forEach(c=>{const on=picked.has(c.dataset.id);c.setAttribute('aria-pressed',on);c.classList.toggle('on',on);});
+  const n=names();
+  tray.hidden=!n.length;document.body.classList.toggle('picks',n.length>0);
+  $('t-n').textContent=n.length;
+  $('t-l').textContent=n.length===1?' picked: '+n[0]:' picked: '+n.slice(0,2).join(', ')+(n.length>2?' and '+(n.length-2)+' more':'');
+}
+cards.forEach(c=>c.addEventListener('click',e=>{
+  const id=c.dataset.id;
+  if(picked.has(id))picked.delete(id);else{picked.add(id);splat(c,e);}
+  sync();
+}));
+function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+function fill(){
+  const list=$('r-picks');list.innerHTML='';
+  cards.filter(c=>picked.has(c.dataset.id)).forEach(c=>{
+    const li=document.createElement('li');
+    li.innerHTML='<span>'+esc(c.dataset.n)+'</span><button type="button" aria-label="Remove '+esc(c.dataset.n)+'">Remove</button>';
+    li.querySelector('button').addEventListener('click',()=>{picked.delete(c.dataset.id);sync();if(!picked.size){close();return;}fill();});
+    list.appendChild(li);
+  });
+  const svcs=[...new Set(cards.filter(c=>picked.has(c.dataset.id)).map(c=>c.dataset.s))];
+  $('r-svcs').innerHTML=svcs.map(k=>{const x=S[k];return '<div class="svc"><b>'+esc(x.t)+'</b><p>'+esc(x.d)+'</p><p class="pk">'+esc(x.p)+'</p><a href="'+x.u+'">Read more about '+esc(x.r)+' →</a></div>';}).join('');
+}
+function open(){
+  if(!picked.size)return;
+  last=document.activeElement;fill();note.hidden=true;
   document.body.classList.add('open');sheet.setAttribute('aria-hidden','false');bg(true);
   setTimeout(()=>$('r-t').focus(),60);
 }
 function close(){
   document.body.classList.remove('open');sheet.setAttribute('aria-hidden','true');bg(false);
-  if(last)last.focus();
+  if(last&&last.focus)last.focus();
 }
-document.querySelectorAll('.clue,.card').forEach(a=>a.addEventListener('click',e=>{
-  if(e.metaKey||e.ctrlKey||e.shiftKey)return;
-  e.preventDefault();open(a);
-}));
+$('t-go').addEventListener('click',open);
 $('r-x').addEventListener('click',close);
 $('r-b').addEventListener('click',close);
 scrim.addEventListener('click',close);
 sheet.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+function summary(){return 'What I\'m seeing: '+names().join(', ')+'.';}
+async function send(){
+  let copied=false;
+  try{await navigator.clipboard.writeText(summary());copied=true;}catch(e){}
+  if(typeof window.GorillaDesk==='function'){
+    note.textContent=copied?'We copied your list. Paste it into the message box on the form so we know what to look for.':'Please list what you picked in the message box on the form: '+names().join(', ')+'.';
+    note.hidden=false;window.GorillaDesk('showContact');return;
+  }
+  note.textContent=NOTE;note.hidden=false;
+}
+$('r-send').addEventListener('click',send);
 function req(){
+  if(picked.size){open();return;}
   if(typeof window.GorillaDesk==='function'){window.GorillaDesk('showContact');return;}
-  if(document.body.classList.contains('open')){note.textContent=NOTE;note.hidden=false;return;}
   const t=$('toast');t.textContent=NOTE;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true},5000);
 }
 const NOTE='The request form is still loading. You can also call 409-209-2091.';
